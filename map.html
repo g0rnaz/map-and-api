@@ -17,6 +17,12 @@
 });
         
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+        const parcel = {
+            weight:50,
+            height:100,
+            length:100,
+            width:100,
+        }
         const postomat = L.icon({
             iconUrl: "Postomat.png",
             iconSize: [60, 60],
@@ -52,7 +58,7 @@
       methodProperties: {
         SettlementRef: 'e71c2a15-4b33-11e4-ab6d-005056801329',
         WarehouseStatus: "Working",
-        Limit: "1"
+        Limit: "2000"
         
       }
     })
@@ -63,6 +69,10 @@ const obj = await response.json();
 const data = obj.data
 console.log(data)  
 data.forEach(element => {
+
+    if((parcel.weight<=element.PlaceMaxWeightAllowed || element.PlaceMaxWeightAllowed == 0) && parcel.height<=element.ReceivingLimitationsOnDimensions.Height && parcel.width<=element.ReceivingLimitationsOnDimensions.Width && parcel.length<=element.ReceivingLimitationsOnDimensions.Length){
+
+    
     let htmltext = `
     <p>${element.Description}</p>
     <button id = 'but' onclick = "forbut(this)">test</button>
@@ -93,7 +103,7 @@ data.forEach(element => {
             return htmltext
         })
         break;}
-    }
+    }}
     
     
         

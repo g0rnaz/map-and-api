@@ -148,7 +148,12 @@
                 this.save()
             },
             save(){
-                localStorage.setItem("cards", JSON.stringify(this.cards))
+                let data = []
+                for(let i=0;i<this.cards.length;i++){
+                    let e = this.cards[i].returnj()
+                    data.push(e)
+                }
+                localStorage.setItem("cards", JSON.stringify(data))
             },
             del(i){
                 this.cards.splice(i,1)
@@ -159,6 +164,7 @@
         window.addEventListener("load", function(){
         
         let info = JSON.parse(localStorage.getItem("cards"))
+        if(info){
         storage.cards = []
         for(let i=0;i<info.length;i++)
         {
@@ -166,6 +172,8 @@
             card.create()
             storage.cards.push(card)
         }
+        }
+        
         })
         form.addEventListener("submit", function(){
             let card = new Card(form.namef.value, form.aboutf.value, form.starsf.value, form.pricef.value, form.discountf.value, form.instockf.value === "true", form.imagef.value)

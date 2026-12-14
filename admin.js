@@ -1,0 +1,187 @@
+          let form = document.forms[0]
+
+        let template = document.querySelector("template")
+        class Card{
+            #name
+            #about 
+            #stars 
+            #price
+            #discount
+            #instock 
+            #image 
+            constructor(name, about, stars, price, discount, instock, image){
+                this.#name = name
+                this.#about = about
+                this.#stars = stars
+                this.#price = price
+                this.#discount = discount
+                this.#instock = instock
+                this.#image = image
+            }
+            get name(){
+                return this.#name
+            }
+            get about(){
+                return this.#about
+            }
+            get stars(){
+                return this.#stars
+            }
+            get price(){
+                return this.#price
+            }
+            get discount(){
+                return this.#discount
+            }
+            get instock(){
+                return this.#instock
+            }
+            get image(){
+                return this.#image
+            }
+            set name(value){
+                this.#name = value
+            }
+            set about(value){
+                this.#about = value
+            }
+            set stars(value){
+                this.#stars = value
+            }
+            set price(value){
+                this.#price = value
+            }
+            set discount(value){
+                this.#discount = value
+            }
+            set instock(value){
+                this.#instock = value
+            }
+            set image(value){
+                this.#image = value
+            }
+            returnj(){
+                let ret = {name:this.#name, about:this.#about, stars:this.#stars, price:this.#price, discount:this.#discount, instock:this.#instock, image:this.#image}
+                return ret
+            }
+            create(){
+                let clone = template.content.cloneNode(true)
+                let div = clone.querySelector("div")
+                let image = clone.querySelector("#image")
+                image.src = this.#image
+                let name = clone.querySelector("#name")
+                name.innerHTML = this.#name
+                let about = clone.querySelector("#about")
+                about.innerHTML = this.#about
+                let rating = clone.querySelector("#rating")
+                rating.innerHTML = ""
+                for(let i=0;i<this.#stars;i++){
+                    rating.innerHTML += "★"
+                }
+                let price = clone.querySelector("#dprice")
+                let nodprice = clone.querySelector("#rprice")
+                if(this.#discount>0)
+                {
+                    
+                price.innerHTML = `${this.#price-this.#discount/100*this.#price}$`
+                
+                nodprice.innerHTML = `${this.#price}$`
+                }
+                else{
+                price.innerHTML = `${this.#price}$`
+                nodprice.innerHTML = "&nbsp"
+                }
+                
+                let instock = clone.querySelector("#instock") 
+                
+                let change = clone.querySelector("#change")
+                change.addEventListener("click", event=>{
+                    let ask = prompt("are you sure?")
+                    if(ask == "y")
+                {
+                    
+                    this.#name = form.namef.value
+                    name.innerHTML = form.namef.value
+                    this.#about = form.aboutf.value
+                    about.innerHTML = form.aboutf.value
+                    this.#stars = form.starsf.value
+                    rating.innerHTML = form.starsf.value
+                    this.#price = form.pricef.value
+                    price.innerHTML = form.pricef.value
+                    this.#discount = form.discountf.value
+                    this.#instock = form.instockf.value === "true"
+                    this.#image = form.imagef.value
+                    image.src = form.imagef.value
+                    
+                    storage.save()
+                }
+                if(this.#instock)
+                {
+                    instock.classList.add("green")
+                    instock.classList.remove("red")
+                }
+                else{
+                    instock.classList.add("red")
+                    instock.classList.remove("green")
+                }
+                })
+                let del = clone.querySelector("#delete")
+                del.addEventListener("click", event=>{
+                    let ask = prompt("are you sure?")
+                    if(ask == "y")
+                {
+                    let i = storage.cards.indexOf(this)
+                    storage.del(i)
+                    div.remove()
+                }
+                })
+                document.body.append(clone)
+            }
+        }
+  
+
+    
+            let storage = {
+            cards:[],
+            add(card){
+                this.cards.push(card.returnj())
+                this.save()
+            },
+            save(){
+                localStorage.setItem("cards", JSON.stringify(this.cards))
+            },
+            del(i){
+                this.cards.splice(i,1)
+                this.save()
+            }
+        }
+        
+        window.addEventListener("load", function(){
+        
+        let info = JSON.parse(localStorage.getItem("cards"))
+        storage.cards = []
+        for(let i=0;i<info.length;i++)
+        {
+            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].instock, info[i].image)
+            card.create()
+            storage.cards.push(card)
+        }
+        })
+        form.addEventListener("submit", function(){
+            let card = new Card(form.namef.value, form.aboutf.value, form.starsf.value, form.pricef.value, form.discountf.value, form.instockf.value === "true", form.imagef.value)
+            card.create()
+            storage.cards.push(card)
+            storage.save()
+       })
+       window.addEventListener("load", function(){
+            if(localStorage.getItem("logins")!=null)
+        {
+            let login = JSON.parse(localStorage.getItem("logins"))
+            if(!(login[0].email == "admin@gmail.com" && login[0].password == "Admin!1"))
+            {
+                window.location.href = "index.html"
+            }
+           
+        }
+        })
+       

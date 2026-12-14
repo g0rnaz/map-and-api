@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="card.css">
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    
+<form>
+    <span>name: </span><input name = 'namef' id = "namef" required pattern="^\w+$">
+    <br>
+    <span>about: </span><input name = 'aboutf' id = "aboutf" required pattern="^\w+$">
+    <br>
+    <span>stars: </span><input name = 'starsf' id = "starsf" required pattern="^(0(\.[0-9])?)|([1-4](\.[0-9])?)|(5(.0)?)$">
+    <br>
+    <span>price: </span><input name = 'pricef' id = "pricef" required pattern="^\d+$">
+    <br>
+    <span>discount: </span><input name = 'discountf' id = "discountf" required pattern="([0-9]([0-9])?)%?|(100)%?">
+        
+    <br>
+    <span>instock: </span><select name = 'instockf' id = "instockf">
+        <option value = "true">true</option>
+        <option value = "false">false</option>
+    </select>
+    <br>
+    <span>image: </span><input name = 'imagef' id = "imagef" required>
+    <br>
+    <input type = "submit" value = "add" style = "border-color: rgba(1, 1, 1, 0);">
+</form>
+<br>
+    <template>
+        <div class = "card">
+    <div class = "images">
+        <img class = "like" src = "img/Vector.png">
+        <img class = "image" id = "image">
+    </div >
+    <div class = "text">
+        <p class = "font1" id = "name">name</p>
+        <p class = "font2" id = "about">about</p>
+        <span id = "rating" class = 'stars'>★★★★★</span>
+        <p class = "font3" id = 'dprice'>50$</p>
+        <p class = "font4" id = "rprice">100$</p>
+        <div>
+            <div id = 'instock'></div>
+            <span class = "font5">in stock</span>
+        </div>
+        </div>
+        <button id = "change">change</button>
+        <button id = "delete">delete</button>
+    </div>
+    </template>
+<script src = "admin.js"></script>
+</body>
+</html>

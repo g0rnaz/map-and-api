@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+
+    <form>
+        <label>email</label>
+        <br>
+        <input type = "text" name = "email" id = "email" required pattern="^\w{3,}@\w+\.\w+$" value = "admin@gmail.com">
+        <br>
+        <label>password</label>
+        <br>
+        <input type = "text" name = "password" id = "password" required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}" value = "Admin!1">
+        <br>
+        <label>repeat</label>
+        <br>
+        <input type = "text" name = "repeat" id = "repeat" value = "Admin!1" required>
+        <br>
+        <input type = "submit" value = "sign up" style = "border-color: black; color: black" >
+    </form>
+    <script src = "form.js"></script>
+</body>
+</html>

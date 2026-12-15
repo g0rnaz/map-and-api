@@ -4,4 +4,5 @@ document.body.insertAdjacentHTML(
 );
 window.addEventListener("load", () => {
     const preloader = document.getElementById("preloader");
+    preloader.style.visibility="hidden";
 });

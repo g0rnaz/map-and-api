@@ -1,15 +1,16 @@
-   
-          const map = L.map('map', {
+
+         const template = document.querySelector("template")
+         const map = L.map('map', {
 	center: [46.4825, 30.7233],
 	zoom: 13,
 });
-        
+        const group = L.layerGroup().addTo(map);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
         const parcel = {
             weight:30,
-            height:50,
-            length:50,
-            width:50,
+            height:10,
+            length:10,
+            width:10,
         }
         const postomat = L.icon({
             iconUrl: "img/Postomat.png",
@@ -29,31 +30,91 @@
             iconAnchor: [30, 57],
             popupAnchor: [0, -40],
         })
+        const store = L.icon({
+            iconUrl: "img/store.png",
+            iconSize: [60, 60],
+            iconAnchor: [30, 57],
+            popupAnchor: [0, -40],
+        })
+        const any = L.icon({
+            iconUrl: "img/any.png",
+            iconSize: [60, 60],
+            iconAnchor: [30, 57],
+            popupAnchor: [0, -40],
+        })
         async function search() {
             try{
 
-            
-            const response = await fetch('https://api.novaposhta.ua/v2.0/json/', {
+                const response = await fetch('https://api.novaposhta.ua/v2.0/json/', {
     method: 'POST',
     headers: {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
       apiKey: "",
-      modelName: "AddressGeneral",
+      modelName: "Address",
+   calledMethod: "getAreas",
+  methodProperties: {
+  }
+    })
+});
+let data
+const obj1 = await response.json();
+const areas = obj1.data
+console.log(areas) 
+searcharea(areas)
+        let picked = document.querySelector("#areas")
+        let response2
+        picked.addEventListener("change", async function(){
+             response2 = await fetch('https://api.novaposhta.ua/v2.0/json/', {
+    method: 'POST',
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      apiKey: "",
+      modelName: "Address",
+   calledMethod: "getCities",
+  methodProperties: {
+    AreaRef: picked.value,
+  }
+    })  
+});
+let obj2 = await response2.json();
+let cities = obj2.data
+console.log(cities)
+searchcities(cities)
+
+        
+        
+
+
+        })
+      let picked1 = document.querySelector("#cities")
+        let response1   
+picked1.addEventListener("change", async function(){
+            response1 = await fetch('https://api.novaposhta.ua/v2.0/json/', {
+    method: 'POST',
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      apiKey: "",
+      modelName: "Address",
       calledMethod: "getWarehouses",
       methodProperties: {
-        SettlementRef: 'e71c2a15-4b33-11e4-ab6d-005056801329',
+        CityRef: picked1.value,
         WarehouseStatus: "Working",
       }
     })
 });
+group.clearLayers();
+console.log("1")
+let obj = await response1.json();
+data = obj.data
+console.log(data)
 
 
-const obj = await response.json();
-preloader.style.visibility="hidden";
-const data = obj.data
-console.log(data)  
 data.forEach(element => {
   if((parcel.weight<=element.PlaceMaxWeightAllowed || parcel.weight<=element.TotalMaxWeightAllowed || (element.PlaceMaxWeightAllowed == 0 && element.TotalMaxWeightAllowed == 0)) && parcel.height<=element.ReceivingLimitationsOnDimensions.Height && parcel.width<=element.ReceivingLimitationsOnDimensions.Width && parcel.length<=element.ReceivingLimitationsOnDimensions.Length){
     console.log("3")
@@ -65,7 +126,7 @@ data.forEach(element => {
     case "Branch":{
     let marker = L.marker([element.Latitude, element.Longitude], {
             icon: viddilenna
-        }).addTo(map);
+        }).addTo(group);
         marker.bindPopup(()=>{
             return htmltext
         })
@@ -74,7 +135,7 @@ data.forEach(element => {
     case "Postomat":{
         let marker = L.marker([element.Latitude, element.Longitude], {
             icon: postomat
-        }).addTo(map);
+        }).addTo(group);
         marker.bindPopup(()=>{
             return htmltext
         })
@@ -82,17 +143,42 @@ data.forEach(element => {
     case "DropOff":{
         let marker = L.marker([element.Latitude, element.Longitude], {
             icon: pynkt
-        }).addTo(map);
+        }).addTo(group);
         marker.bindPopup(()=>{
             return htmltext
         })
         break;}
+        case "Store":{
+        let marker = L.marker([element.Latitude, element.Longitude], {
+            icon: postomat
+        }).addTo(group);
+        marker.bindPopup(()=>{
+            return htmltext
+        })
+        break;}
+        default:{
+            let marker = L.marker([element.Latitude, element.Longitude], {
+            icon: any
+        }).addTo(group);
+        marker.bindPopup(()=>{
+            return htmltext
+        })
+        break;
+        }
   }
     }
     
     
     
             });
+        })
+
+
+             
+
+
+  
+
 }
 catch(error){
     console.log(error)
@@ -100,5 +186,36 @@ catch(error){
 }
 function forbut(el){
 console.log(el.parentElement.firstElementChild.textContent)
+}
+async function searcharea(areas){
+areas.forEach(element => {
+    
+    let option = document.createElement("option")
+    option.value = element.Ref
+    option.textContent = element.Description
+    let select = document.querySelector("#areas")
+    select.addEventListener("change", function(){
+
+    })
+    select.append(option)
+    
+});
+}
+async function searchcities(cities){
+    let select = document.querySelector("#cities")
+    select.innerHTML = ""
+cities.forEach(element => {
+    
+    
+    let option = document.createElement("option")
+    option.value = element.Ref
+    option.textContent = element.Description
+    
+    select.addEventListener("change", function(){
+
+    })
+    select.append(option)
+    
+});
 }
 search()

@@ -21,12 +21,17 @@
     <span>discount: </span><input name = 'discountf' id = "discountf" required pattern="([0-9][0-9]?)|(100)">
         
     <br>
-    <span>instock: </span><select name = 'instockf' id = "instockf">
-        <option value = "true">true</option>
-        <option value = "false">false</option>
-    </select>
+    <span>amount in stock: </span><input type="number" name = 'instockf' id = "instockf" required min="0">
     <br>
     <span>image: </span><input type = "file" name = 'imagef' id = "imagef" accept="image/*" required>
+    <br>
+    <span>weight: </span><input type="number" name = 'weightf' id = "weightf" required min="0">
+    <br>
+    <span>length: </span><input type="number" name = 'lengthf' id = "lengthf" required min="0">
+    <br>
+    <span>width: </span><input type="number" name = 'widthf' id = "widthf" required min="0">
+    <br>
+    <span>height: </span><input type="number" name = 'heightf' id = "heightf" required min="0">
     <br>
     <input type = "submit" value = "add" style = "border-color: rgba(1, 1, 1, 0);">
 </form>

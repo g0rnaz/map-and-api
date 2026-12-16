@@ -5,18 +5,29 @@ let template = document.querySelector("template")
             #stars 
             #price
             #discount
-            #instock 
+            #instock
+            #amount
             #image
             #category
-            constructor(name, about, stars, price, discount, instock, image, category){
+            #weight
+            #length
+            #width
+            #height
+            constructor(name, about, stars, price, discount, amount, image, category, weight, length, width, height){
                 this.#name = name
                 this.#about = about
                 this.#stars = stars
                 this.#price = price
                 this.#discount = discount
-                this.#instock = instock
+                this.#amount = amount
+                this.#instock = (amount>0)
                 this.#image = image
                 this.#category = category
+                this.#weight = weight
+                this.#length = length
+                this.#width = width
+                this.#height = height
+
             }
             get name(){
                 return this.#name
@@ -35,6 +46,9 @@ let template = document.querySelector("template")
             }
             get instock(){
                 return this.#instock
+            }
+            get amount(){
+                return this.#amount
             }
             get image(){
                 return this.#image
@@ -59,6 +73,10 @@ let template = document.querySelector("template")
             }
             set instock(value){
                 this.#instock = value
+            }
+            set amount(value){
+                this.#amount = value
+                this.#instock = (amount>0)
             }
             set image(value){
                 this.#image = value
@@ -104,7 +122,7 @@ let template = document.querySelector("template")
                 document.body.append(clone)
             }
             returnj(){
-                let ret = {name:this.#name, about:this.#about, stars:this.#stars, price:this.#price, discount:this.#discount, instock:this.#instock, image:this.#image, category:this.#category}
+                let ret = {name:this.#name, about:this.#about, stars:this.#stars, price:this.#price, discount:this.#discount, amount:this.#amount, image:this.#image, category:this.#category, weight:this.#weight, length:this.#length, width:this.#width, height:this.#height}
                 return ret
             }
         }
@@ -183,7 +201,7 @@ let template = document.querySelector("template")
         let arr =[]
         for(let i =0;i<products.length;i++){
             let item=products[i];
-            let one = new Card(item.name, item.about, item.rating, item.price, item.discount, (item.amount>0), item.image, item.category)
+            let one = new Card(item.name, item.about, item.rating, item.price, item.discount, item.amount, item.image, item.category, item.weight, item.length, item.width, item.height)
             arr.push(one)
         }
         
@@ -205,7 +223,7 @@ let template = document.querySelector("template")
         let info = JSON.parse(localStorage.getItem("cards"))
         for(let i=0;i<info.length;i++)
         {
-            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].instock, info[i].image, info[i].category)
+            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height)
             card.create()
         }
         
@@ -224,7 +242,7 @@ let template = document.querySelector("template")
             let info = JSON.parse(localStorage.getItem("cards"))
             for(let i=0;i<info.length;i++)
             {
-                let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].instock, info[i].image, info[i].category)
+                let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height)
                 if (card.category==filterselect.value||filterselect.value=="All")
                     card.create(card.category);
             }

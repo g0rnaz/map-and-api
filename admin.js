@@ -7,16 +7,29 @@
             #stars 
             #price
             #discount
-            #instock 
-            #image 
-            constructor(name, about, stars, price, discount, instock, image){
+            #instock
+            #amount
+            #image
+            #category
+            #weight
+            #length
+            #width
+            #height
+            constructor(name, about, stars, price, discount, amount, image, category, weight, length, width, height){
                 this.#name = name
                 this.#about = about
                 this.#stars = stars
                 this.#price = price
                 this.#discount = discount
-                this.#instock = instock
+                this.#amount = amount
+                this.#instock = (amount>0)
                 this.#image = image
+                this.#category = category
+                this.#weight = weight
+                this.#length = length
+                this.#width = width
+                this.#height = height
+
             }
             get name(){
                 return this.#name
@@ -36,8 +49,14 @@
             get instock(){
                 return this.#instock
             }
+            get amount(){
+                return this.#amount
+            }
             get image(){
                 return this.#image
+            }
+            get category(){
+                return this.#category
             }
             set name(value){
                 this.#name = value
@@ -57,11 +76,18 @@
             set instock(value){
                 this.#instock = value
             }
+            set amount(value){
+                this.#amount = value
+                this.#instock = (amount>0)
+            }
             set image(value){
                 this.#image = value
             }
+            set category(value){
+                this.#category = value
+            }
             returnj(){
-                let ret = {name:this.#name, about:this.#about, stars:this.#stars, price:this.#price, discount:this.#discount, instock:this.#instock, image:this.#image}
+                let ret = {name:this.#name, about:this.#about, stars:this.#stars, price:this.#price, discount:this.#discount, amount:this.#amount, image:this.#image, category:this.#category, weight:this.#weight, length:this.#length, width:this.#width, height:this.#height}
                 return ret
             }
             create(){
@@ -168,7 +194,7 @@
         storage.cards = []
         for(let i=0;i<info.length;i++)
         {
-            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].instock, info[i].image)
+            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height)
             card.create()
             storage.cards.push(card)
         }
@@ -177,7 +203,7 @@
         })
         form.addEventListener("submit", function(e){
             e.preventDefault()
-            let card = new Card(form.namef.value, form.aboutf.value, form.starsf.value, form.pricef.value, form.discountf.value, form.instockf.value === "true", imagesaver)
+            let card = new Card(form.namef.value, form.aboutf.value, form.starsf.value, form.pricef.value, form.discountf.value, form.instockf.value, imagesaver, form.weightf.value, form.lengthf.value, form.widthf.value, form.heightf.value)
             card.create()
             storage.cards.push(card)
             storage.save()

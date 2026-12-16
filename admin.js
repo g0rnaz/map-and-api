@@ -110,8 +110,8 @@
                     price.innerHTML = form.pricef.value
                     this.#discount = form.discountf.value
                     this.#instock = form.instockf.value === "true"
-                    this.#image = form.imagef.value
-                    image.src = form.imagef.value
+                    this.#image = imagesaver
+                    image.src = imagesaver
                     
                     storage.save()
                 }
@@ -175,8 +175,9 @@
         }
         
         })
-        form.addEventListener("submit", function(){
-            let card = new Card(form.namef.value, form.aboutf.value, form.starsf.value, form.pricef.value, form.discountf.value, form.instockf.value === "true", form.imagef.value)
+        form.addEventListener("submit", function(e){
+            e.preventDefault()
+            let card = new Card(form.namef.value, form.aboutf.value, form.starsf.value, form.pricef.value, form.discountf.value, form.instockf.value === "true", imagesaver)
             card.create()
             storage.cards.push(card)
             storage.save()
@@ -192,4 +193,20 @@
            
         }
         })
+        function printFiles(e) {  
+}
+let imagesaver
+form.imagef.addEventListener("change", (e)=>{
+    e.preventDefault()
+    const file = e.target.files[0];  
+    console.log(file)
+     if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+
+      reader.onload = (event) => {
+        imagesaver = event.target.result; 
+      };
+      reader.readAsDataURL(file)
+    }
+})
        

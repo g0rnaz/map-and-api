@@ -18,7 +18,7 @@
     <br>
     <span>price: </span><input name = 'pricef' id = "pricef" required pattern="^\d+$">
     <br>
-    <span>discount: </span><input name = 'discountf' id = "discountf" required pattern="([0-9]([0-9])?)%?|(100)%?">
+    <span>discount: </span><input name = 'discountf' id = "discountf" required pattern="([0-9][0-9]?)|(100)">
         
     <br>
     <span>instock: </span><select name = 'instockf' id = "instockf">
@@ -26,7 +26,7 @@
         <option value = "false">false</option>
     </select>
     <br>
-    <span>image: </span><input name = 'imagef' id = "imagef" required>
+    <span>image: </span><input type = "file" name = 'imagef' id = "imagef" accept="image/*" required>
     <br>
     <input type = "submit" value = "add" style = "border-color: rgba(1, 1, 1, 0);">
 </form>

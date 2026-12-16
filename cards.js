@@ -6,8 +6,9 @@ let template = document.querySelector("template")
             #price
             #discount
             #instock 
-            #image 
-            constructor(name, about, stars, price, discount, instock, image){
+            #image
+            #category
+            constructor(name, about, stars, price, discount, instock, image, category){
                 this.#name = name
                 this.#about = about
                 this.#stars = stars
@@ -15,6 +16,7 @@ let template = document.querySelector("template")
                 this.#discount = discount
                 this.#instock = instock
                 this.#image = image
+                this.#category = category
             }
             get name(){
                 return this.#name
@@ -37,6 +39,9 @@ let template = document.querySelector("template")
             get image(){
                 return this.#image
             }
+            get category(){
+                return this.#category
+            }
             set name(value){
                 this.#name = value
             }
@@ -58,6 +63,9 @@ let template = document.querySelector("template")
             set image(value){
                 this.#image = value
             }
+            set category(value){
+                this.#category = value
+            }
             create(){
                 let clone = template.content.cloneNode(true)
                 let div = clone.querySelector("div")
@@ -77,7 +85,7 @@ let template = document.querySelector("template")
                 if(this.#discount>0)
                 {
                     
-                price.innerHTML = `${this.#price-this.#discount/100*this.#price}$`
+                price.innerHTML = `${Math.round(this.#price*(100-this.#discount)/100)}$`
                 
                 nodprice.innerHTML = `${this.#price}$`
                 }
@@ -96,15 +104,87 @@ let template = document.querySelector("template")
                 document.body.append(clone)
             }
             returnj(){
-                let ret = {name:this.#name, about:this.#about, stars:this.#stars, price:this.#price, discount:this.#discount, instock:this.#instock, image:this.#image}
+                let ret = {name:this.#name, about:this.#about, stars:this.#stars, price:this.#price, discount:this.#discount, instock:this.#instock, image:this.#image, category:this.#category}
                 return ret
             }
         }
+        let products =[
+            {
+                weight: 1.2,
+                length: 30,
+                width: 20,
+                height: 10,
+                amount: 25,
+                category: "Electronics",
+                image: "https://picsum.photos/seed/headphones/400/400",
+                name: "Wireless Headphones",
+                about: "High-quality wireless headphones with noise cancellation and long battery life.",
+                rating: 4.8,
+                discount: 15,
+                price: 90
+            },
+            {
+                weight: 1.0,
+                length: 25,
+                width: 18,
+                height: 9,
+                amount: 32,
+                category: "Electronics",
+                image: "https://picsum.photos/seed/speaker/400/400",
+                name: "Bluetooth Speaker",
+                about: "Portable Bluetooth speaker with rich sound, deep bass, and waterproof design.",
+                rating: 4.7,
+                discount: 15,
+                price: 70
+            },
+            {
+                weight: 2.5,
+                length: 40,
+                width: 25,
+                height: 15,
+                amount: 18,
+                category: "Home",
+                image: "https://picsum.photos/seed/blender/400/400",
+                name: "Portable Blender",
+                about: "Compact rechargeable blender perfect for smoothies, shakes, and everyday use.",
+                rating: 4.5,
+                discount: 20,
+                price: 60
+            },
+            {
+                weight: 3.0,
+                length: 35,
+                width: 25,
+                height: 20,
+                amount: 20,
+                category: "Home",
+                image: "https://picsum.photos/seed/coffeemaker/400/400",
+                name: "Coffee Maker",
+                about: "Easy-to-use coffee maker designed to brew delicious coffee at home.",
+                rating: 4.8,
+                discount: 20,
+                price: 100
+            },
+            {
+                weight: 0.7,
+                length: 32,
+                width: 24,
+                height: 4,
+                amount: 45,
+                category: "Fashion",
+                image: "https://picsum.photos/seed/sneakers/400/400",
+                name: "Casual Sneakers",
+                about: "Comfortable everyday sneakers featuring breathable fabric and a durable sole.",
+                rating: 4.6,
+                discount: 10,
+                price: 75
+            }
+        ]
         let arr =[]
-        for(let i =0;i<4;i++){
-            let one = new Card("123", "about", 5, 100, 10, true, "img/images.jpg")
+        for(let i =0;i<products.length;i++){
+            let item=products[i];
+            let one = new Card(item.name, item.about, item.rating, item.price, item.discount, (item.amount>0), item.image, item.category)
             arr.push(one)
-            one.create()
         }
         
         let storage = {
@@ -125,7 +205,7 @@ let template = document.querySelector("template")
         let info = JSON.parse(localStorage.getItem("cards"))
         for(let i=0;i<info.length;i++)
         {
-            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].instock, info[i].image)
+            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].instock, info[i].image, info[i].category)
             card.create()
         }
         
@@ -133,3 +213,19 @@ let template = document.querySelector("template")
         catch(error){
             console.log(error)
         }
+        
+        //фильтр
+        filterselect=document.querySelector("#filter");
+        filterselect.addEventListener("input", function(e) {
+            let cardlist=document.querySelectorAll(".card");
+            for(let i =0;i<cardlist.length;i++){
+                cardlist[i].remove();
+            }
+            let info = JSON.parse(localStorage.getItem("cards"))
+            for(let i=0;i<info.length;i++)
+            {
+                let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].instock, info[i].image, info[i].category)
+                if (card.category==filterselect.value||filterselect.value=="All")
+                    card.create(card.category);
+            }
+        });

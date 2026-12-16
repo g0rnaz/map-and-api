@@ -85,7 +85,7 @@ let template = document.querySelector("template")
                 if(this.#discount>0)
                 {
                     
-                price.innerHTML = `${Math.round(this.#price*(100-this.#discount)/100)}$`
+                price.innerHTML = `${this.#price-this.#discount/100*this.#price}$`
                 
                 nodprice.innerHTML = `${this.#price}$`
                 }

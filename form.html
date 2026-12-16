@@ -3,26 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Sign Up</title>
     <link rel="stylesheet" href="form.css">
 </head>
 <body>
 
-    <form>
-        <label>email</label>
-        <br>
-        <input type = "text" name = "email" id = "email" required pattern="^\w{3,}@\w+\.\w+$" value = "admin@gmail.com">
-        <br>
-        <label>password</label>
-        <br>
-        <input type = "text" name = "password" id = "password" required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}" value = "Admin!1">
-        <br>
-        <label>repeat</label>
-        <br>
-        <input type = "text" name = "repeat" id = "repeat" value = "Admin!1" required>
-        <br>
-        <input type = "submit" value = "sign up" style = "border-color: black; color: black" >
+    <form class="signup-form">
+        <h2>Sign Up</h2>
+
+        <div class="field">
+            <label for="email">Email</label>
+            <input type="text" name="email" id="email" required pattern="^\w{3,}@\w+\.\w+$" value="admin@gmail.com">
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}" value="Admin!1">
+        </div>
+
+        <div class="field">
+            <label for="repeat">Repeat password</label>
+            <input type="password" name="repeat" id="repeat" value="Admin!1" required>
+        </div>
+
+        <input type="submit" value="Sign up" class="btn">
     </form>
-    <script src = "form.js"></script>
+
+    <script src="form.js"></script>
 </body>
 </html>

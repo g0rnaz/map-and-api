@@ -132,6 +132,9 @@ let carttext = document.querySelector("#carttext")
                 else{
                     instock.classList.add("red")
                 }
+                
+                name.href=image.parentElement.href="/product.html#"+name.innerHTML;
+
                 let button = clone.querySelector("#cardbut")
                 
                 button.addEventListener("click", ()=>{

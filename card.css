@@ -14,7 +14,7 @@ body{
     .image{
         max-width: 100%;
         height: auto;
-
+        
     }
     .images{
         width: 100%;
@@ -52,6 +52,8 @@ body{
         font-size: 30px;
         padding: 0px;
         margin:0px;
+        text-decoration: none;
+        color:black;
     }
     
     .font2{
@@ -129,3 +131,5 @@ body{
         bottom: 1px;
         left:1px;
     }
+
+    

@@ -159,6 +159,8 @@
                     let i = storage.cards.indexOf(this)
                     storage.del(i)
                     div.remove()
+                    cartstorage.remove(this)
+
                 }
                 })
                 document.body.append(clone)
@@ -186,9 +188,41 @@
                 this.save()
             }
         }
+        let cartstorage = {
+            cardsincart:[],
+            add(card){
+                this.cardsincart.push(card.returnj())
+                
+                
+                this.save()
+            },
+            remove(card){
+                let index = this.cardsincart.indexOf(card)
+                this.cardsincart.splice(index, 1)
+                this.save()
+            },
+            checkincart(card){
+                for(let i=0;i<this.cardsincart.length;i++){
+                    console.log(card)
+                    console.log(this.cardsincart[i])
+                    if(card.about == this.cardsincart[i].about && card.amount == this.cardsincart[i].amount && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
+                        return true
+                    }
+                }
+                return false
+            },
+            save(){
+                localStorage.setItem("cardsincart", JSON.stringify(this.cardsincart))
+            },
+        }
         
         window.addEventListener("load", function(){
-        
+        if(localStorage.getItem("cardsincart") != null){
+                let cardsinc = JSON.parse(localStorage.getItem("cardsincart"))
+                for(let i=0;i<cardsinc.length;i++){
+                    cartstorage.cardsincart.push(cardsinc[i])
+                }
+            }
         let info = JSON.parse(localStorage.getItem("cards"))
         if(info){
         storage.cards = []

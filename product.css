@@ -61,7 +61,7 @@ body{
     display: flex;
 }
 
-#tocart{
+.tocart{
     background-color: #00A046;
     color: white;
     padding: 12px;
@@ -83,3 +83,43 @@ body{
     margin-top: 48px;
     margin-bottom: 48px;
 }
+.incart{
+        background-color: #7d8a83;
+        color: rgb(0, 0, 0);
+        padding: 12px;
+        font-size: 20px;
+        margin: 8px;
+        font-family: sans-serif;
+        font-weight: bold;
+        border-radius: 4px;
+        text-align: center;
+        cursor: pointer;
+    }
+    .cart {
+  float: right;
+  margin: 20px;
+  display: inline-flex;
+  position: relative;
+}
+    .cartimg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+    .carttext {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  line-height: 20px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 12px;
+  background-color: red;
+  color: white;
+  border-radius: 50px;
+}
+
+    

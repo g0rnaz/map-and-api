@@ -121,15 +121,21 @@ body{
         width:30px;
         height:30px;
     }
-    .carttext{
-        text-align: center;
-        background-color: red;
-        min-width: 20px;
-        color: white;
-        border-radius: 50px;
-        position: absolute;
-        bottom: 1px;
-        left:1px;
-    }
+    .carttext {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  line-height: 20px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 12px;
+  background-color: red;
+  color: white;
+  border-radius: 50px;
+}
+
 
     

@@ -1,0 +1,85 @@
+body{
+    display: flex;
+    justify-content: center;
+    background-color: #F8F8F8;
+}
+
+#product{
+    display: flex;
+    width: 90%;
+    font-family: sans-serif;
+}
+
+#product #image{
+    width: 40%;
+    background-color: white;
+    padding: 1%;
+    border-radius: 8px;
+}
+#product #image img{
+    width: 100%;
+    height: auto;
+}
+#product #info{
+    width: 55%;
+    margin-left: 2%;
+    background-color: white;
+    padding: 1%;
+    border-radius: 8px;
+}
+#instock{
+    color: green;
+    font-weight: bold;
+}
+#rating{
+    font-weight: bold;
+}
+#baseprice{
+    color:gray;
+    text-decoration: line-through;
+    font-weight: bold;
+    font-size: 20px;
+}
+#price{
+    font-weight: bold;
+    font-size: 40px;
+}
+.discountprice{
+    color:#F84147;
+}
+#discount{
+    background-color: #FFECED;
+    border-radius: 4px;
+    color:#F84147;
+    padding:2px;
+    margin-left: 4px;
+    padding-left: 4px;
+    padding-right: 4px;
+    font-weight: bold;
+}
+#basediscount{
+    display: flex;
+}
+
+#tocart{
+    background-color: #00A046;
+    color: white;
+    padding: 12px;
+    font-size: 20px;
+    margin: 8px;
+    font-family: sans-serif;
+    font-weight: bold;
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+}
+
+#notfound{
+    display:none;
+    text-align: center;
+}
+
+#sizeinfo{
+    margin-top: 48px;
+    margin-bottom: 48px;
+}

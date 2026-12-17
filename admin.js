@@ -58,6 +58,18 @@
             get category(){
                 return this.#category
             }
+            get weight(){
+                return this.#weight
+            }
+            get length(){
+                return this.#length
+            }
+            get width(){
+                return this.#width
+            }
+            get height(){
+                return this.#height
+            }
             set name(value){
                 this.#name = value
             }
@@ -197,9 +209,13 @@
                 this.save()
             },
             remove(card){
-                let index = this.cardsincart.indexOf(card)
-                this.cardsincart.splice(index, 1)
-                this.save()
+                for(let i=0;i<this.cardsincart.length;i++){
+
+                    if(card.about == this.cardsincart[i].about && card.amount == this.cardsincart[i].amount && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
+                        this.cardsincart.splice(i, 1)
+                        this.save()
+                    }
+                }
             },
             checkincart(card){
                 for(let i=0;i<this.cardsincart.length;i++){

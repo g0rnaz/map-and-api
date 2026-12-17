@@ -241,13 +241,13 @@ let carttext = document.querySelector("#carttext")
                 price: 75
             }
         ]
-        let arr =[]
+        /*let arr =[]
         for(let i =0;i<products.length;i++){
             let item=products[i];
             let one = new Card(item.name, item.about, item.rating, item.price, item.discount, item.amount, item.image, item.category, item.weight, item.length, item.width, item.height)
             
             arr.push(one)
-        }
+        }*/
         
         let storage = {
             cards:[],
@@ -268,14 +268,16 @@ let carttext = document.querySelector("#carttext")
                 this.save()
             },
             remove(card){
-                let index = this.cardsincart.indexOf(card)
-                this.cardsincart.splice(index, 1)
-                this.save()
+                for(let i=0;i<this.cardsincart.length;i++){
+                    if(card.about == this.cardsincart[i].about && card.amount == this.cardsincart[i].amount && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
+                        this.cardsincart.splice(i, 1)
+                        this.save()
+                    }
+                }
+                
             },
             checkincart(card){
                 for(let i=0;i<this.cardsincart.length;i++){
-                    console.log(card)
-                    console.log(this.cardsincart[i])
                     if(card.about == this.cardsincart[i].about && card.amount == this.cardsincart[i].amount && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
                         return true
                     }
@@ -287,9 +289,9 @@ let carttext = document.querySelector("#carttext")
                 localStorage.setItem("cardsincart", JSON.stringify(this.cardsincart))
             },
         }
-        for(let i=0;i<arr.length;i++){
+       /* for(let i=0;i<arr.length;i++){
             storage.add(arr[i])
-        }
+        }*/
         try{
         window.addEventListener("load", function(){
             if(localStorage.getItem("cardsincart") != null){

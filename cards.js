@@ -1,4 +1,5 @@
 let template = document.querySelector("template")
+let carttext = document.querySelector("#carttext")
         class Card{
             #name
             #about 
@@ -55,6 +56,18 @@ let template = document.querySelector("template")
             }
             get category(){
                 return this.#category
+            }
+            get weight(){
+                return this.#weight
+            }
+            get length(){
+                return this.#length
+            }
+            get width(){
+                return this.#width
+            }
+            get height(){
+                return this.#height
             }
             set name(value){
                 this.#name = value
@@ -118,6 +131,33 @@ let template = document.querySelector("template")
                 }
                 else{
                     instock.classList.add("red")
+                }
+                let button = clone.querySelector("#cardbut")
+                
+                button.addEventListener("click", ()=>{
+                    if(button.classList.contains("tocart")){
+                        button.classList.remove("tocart")
+                        button.classList.add("incart")
+                        button.textContent = "In cart"
+                        cartstorage.add(this)
+                        
+                    }
+                    else{
+                       button.classList.add("tocart")
+                        button.classList.remove("incart")
+                        button.textContent = "Add to cart"
+                        cartstorage.remove(this)
+                    }
+                })
+                if(cartstorage.checkincart(this)){
+                    button.classList.add("incart")
+                    button.textContent = "In cart"
+                    console.log("1")
+                }
+                else{
+                    button.classList.add("tocart")
+                    button.textContent = "Add to cart"
+                    console.log("0")
                 }
                 document.body.append(clone)
             }
@@ -202,6 +242,7 @@ let template = document.querySelector("template")
         for(let i =0;i<products.length;i++){
             let item=products[i];
             let one = new Card(item.name, item.about, item.rating, item.price, item.discount, item.amount, item.image, item.category, item.weight, item.length, item.width, item.height)
+            
             arr.push(one)
         }
         
@@ -215,23 +256,82 @@ let template = document.querySelector("template")
                 localStorage.setItem("cards", JSON.stringify(this.cards))
             },
         }
+        let cartstorage = {
+            cardsincart:[],
+            add(card){
+                this.cardsincart.push(card.returnj())
+                
+                
+                this.save()
+            },
+            remove(card){
+                let index = this.cardsincart.indexOf(card)
+                this.cardsincart.splice(index, 1)
+                this.save()
+            },
+            checkincart(card){
+                for(let i=0;i<this.cardsincart.length;i++){
+                    console.log(card)
+                    console.log(this.cardsincart[i])
+                    if(card.about == this.cardsincart[i].about && card.amount == this.cardsincart[i].amount && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
+                        return true
+                    }
+                }
+                return false
+            },
+            save(){
+                carttext.textContent = this.cardsincart.length
+                localStorage.setItem("cardsincart", JSON.stringify(this.cardsincart))
+            },
+        }
         for(let i=0;i<arr.length;i++){
             storage.add(arr[i])
         }
         try{
         window.addEventListener("load", function(){
+            if(localStorage.getItem("cardsincart") != null){
+                let cardsinc = JSON.parse(localStorage.getItem("cardsincart"))
+                carttext.textContent = cardsinc.length
+                for(let i=0;i<cardsinc.length;i++){
+                    cartstorage.cardsincart.push(cardsinc[i])
+                }
+            }
+        if(localStorage.getItem("cards") != null)
+        {
         let info = JSON.parse(localStorage.getItem("cards"))
+
         for(let i=0;i<info.length;i++)
         {
             let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height)
             card.create()
         }
+        }
+        
         
         })}
         catch(error){
             console.log(error)
         }
+        window.addEventListener("storage", (e)=>{
+            if(e.newValue != e.oldValue){
+               let cards = document.querySelectorAll("#card")
+               for(let i=0;i<cards.length;i++){
+                cards[i].remove()
+               }
+               if(localStorage.getItem("cards") != null)
+        {
+        let info = JSON.parse(localStorage.getItem("cards"))
+
+        for(let i=0;i<info.length;i++)
+        {
+            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height)
+            card.create()
+        }
+        }
         
+            }
+            
+        })
         //фильтр
         filterselect=document.querySelector("#filter");
         filterselect.addEventListener("input", function(e) {

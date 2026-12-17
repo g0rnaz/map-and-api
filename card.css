@@ -97,3 +97,35 @@ body{
         text-align: center;
         cursor: pointer;
     }
+    .incart{
+        background-color: #7d8a83;
+        color: rgb(0, 0, 0);
+        padding: 8px;
+        font-size: 20px;
+        margin: 8px;
+        font-family: sans-serif;
+        font-weight: bold;
+        border-radius: 4px;
+        text-align: center;
+        cursor: pointer;
+    }
+    .cart{
+        float: right;
+        margin:20px;
+        display: flex;
+        position: relative;
+    }
+    .cartimg{
+        width:30px;
+        height:30px;
+    }
+    .carttext{
+        text-align: center;
+        background-color: red;
+        min-width: 20px;
+        color: white;
+        border-radius: 50px;
+        position: absolute;
+        bottom: 1px;
+        left:1px;
+    }

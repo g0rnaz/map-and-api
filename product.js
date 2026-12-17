@@ -40,6 +40,14 @@ for (let i = 0; i<info.length; i++)
                 
             },
             checkincart(product){
+                 if(localStorage.getItem("cardsincart") != null){
+                let cardsinc = JSON.parse(localStorage.getItem("cardsincart"))
+                carttext.textContent = cardsinc.length
+                for(let i=0;i<cardsinc.length;i++){
+                    cartstorage.cardsincart.push(cardsinc[i])
+                }
+               
+            }
                 for(let i=0;i<this.cardsincart.length;i++){
                     console.log(product.name)
                     console.log(this.cardsincart[i].name)
@@ -122,13 +130,3 @@ else
     Size: ${product.length}x${product.width}x${product.height} cm<br>
     `
 }
-
-window.addEventListener("load", function(){
-            if(localStorage.getItem("cardsincart") != null){
-                let cardsinc = JSON.parse(localStorage.getItem("cardsincart"))
-                carttext.textContent = cardsinc.length
-                for(let i=0;i<cardsinc.length;i++){
-                    cartstorage.cardsincart.push(cardsinc[i])
-                }
-                console.log(cartstorage.cardsincart)
-            }})

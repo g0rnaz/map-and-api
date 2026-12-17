@@ -312,7 +312,26 @@ let carttext = document.querySelector("#carttext")
         catch(error){
             console.log(error)
         }
+        window.addEventListener("storage", (e)=>{
+            if(e.newValue != e.oldValue){
+               let cards = document.querySelectorAll("#card")
+               for(let i=0;i<cards.length;i++){
+                cards[i].remove()
+               }
+               if(localStorage.getItem("cards") != null)
+        {
+        let info = JSON.parse(localStorage.getItem("cards"))
+
+        for(let i=0;i<info.length;i++)
+        {
+            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height)
+            card.create()
+        }
+        }
         
+            }
+            
+        })
         //фильтр
         filterselect=document.querySelector("#filter");
         filterselect.addEventListener("input", function(e) {

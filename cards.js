@@ -1,4 +1,5 @@
 let template = document.querySelector("template")
+let template2 = document.querySelector("#template2")
 let carttext = document.querySelector("#carttext")
         class Card{
             #name
@@ -241,6 +242,20 @@ let carttext = document.querySelector("#carttext")
                 price: 75
             }
         ]
+        let cart = document.querySelector("#cart")
+        let popup = document.querySelector("#popup")
+        let popupdiv = document.querySelector("#popupdiv")
+        cart.addEventListener("click", function(){
+            popup.style.display = "flex"
+            for(let i =0;i<cartstorage.cardsincart.length;i++){
+                let clone = template2.content.cloneNode(true)
+                let img = clone.querySelector("img")
+                img.src = cartstorage.cardsincart[i].image
+                let text = clone.querySelector("#name")
+                text.textContent = cartstorage.cardsincart[i].name
+                popupdiv.append(clone)
+            }
+        })
         /*let arr =[]
         for(let i =0;i<products.length;i++){
             let item=products[i];

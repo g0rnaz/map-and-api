@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="card.css">
 </head>
 <body>
+    <div class = "popup" id = "popup">
+        <div class = "popupdiv" id = "popupdiv">
+
+        </div>
+    </div>
     <a href="admin.html">admin</a>
     <br>
     <select name="filter"id="filter">
@@ -16,7 +21,7 @@
         <option value="Fashion">Fashion</option>
     </select>
     <br>
-    <div class = "cart"><img src = "https://cdn-icons-png.flaticon.com/512/1413/1413908.png" class = "cartimg" ><div class = "carttext" id = "carttext">0</div></div>
+    <div class = "cart" id = "cart"><img src = "https://cdn-icons-png.flaticon.com/512/1413/1413908.png" class = "cartimg" ><div class = "carttext" id = "carttext">0</div></div>
     <template>
         <div class = "card" id = "card">
     <div class = "images">
@@ -37,6 +42,16 @@
         </div>
     </div>
     </template> 
+    <template id = "template2">
+        <div>
+        <img id = "img2" class = "popupimg">
+        <span id = "name"></span>
+            <button><</button>
+            <input type = "text" id = "amount" pattern="^\d$">
+            <button>></button>
+            <img src = "https://cdn-icons-png.flaticon.com/512/860/860829.png" id = "trash" class = "trash">
+        </div>
+    </template>
     <script src = "cards.js"></script>
 </body>
 </html>

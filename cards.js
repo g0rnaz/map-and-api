@@ -251,10 +251,16 @@ let carttext = document.querySelector("#carttext")
             popup.style.display = "flex"
             for(let i =0;i<cartstorage.cardsincart.length;i++){
                 let clone = template2.content.cloneNode(true)
+                let div = clone.querySelector("div")
                 let img = clone.querySelector("img")
                 img.src = cartstorage.cardsincart[i].image
                 let text = clone.querySelector("#name")
                 text.textContent = cartstorage.cardsincart[i].name
+                let trash = clone.querySelector("#trash")
+                trash.addEventListener("click", ()=>{
+                    div.remove()
+                    cartstorage.removebyindex(cartstorage.cardsincart.indexOf(cartstorage.cardsincart[i]))
+                })
                 popupdiv.append(clone)
             }
         })
@@ -290,6 +296,14 @@ let carttext = document.querySelector("#carttext")
                         this.cardsincart.splice(i, 1)
                         this.save()
                     }
+                }
+                
+            },
+            removebyindex(index){
+                for(let i=0;i<this.cardsincart.length;i++){
+                    console.log(this.cardsincart[i])
+                       this.cardsincart.splice(index, 1)
+                        this.save()
                 }
                 
             },

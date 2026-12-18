@@ -81,6 +81,11 @@ body{
     .font5{
         padding: 5px;
     }
+    .category{
+        font-family: sans-serif;
+        margin:0px;
+        padding:0px;
+    }
     .stars{
         padding-right: 5px;
         font-size: 25px;

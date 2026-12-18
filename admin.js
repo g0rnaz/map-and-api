@@ -109,6 +109,8 @@
                 image.src = this.#image
                 let name = clone.querySelector("#name")
                 name.innerHTML = this.#name
+                let category = clone.querySelector("#category")
+                category.innerHTML = this.#category
                 let about = clone.querySelector("#about")
                 about.innerHTML = this.#about
                 let rating = clone.querySelector("#rating")
@@ -254,7 +256,7 @@
         })
         form.addEventListener("submit", function(e){
             e.preventDefault()
-            let card = new Card(form.namef.value, form.aboutf.value, form.starsf.value, form.pricef.value, form.discountf.value, form.instockf.value, imagesaver, form.weightf.value, form.lengthf.value, form.widthf.value, form.heightf.value)
+            let card = new Card(form.namef.value, form.aboutf.value, form.starsf.value, form.pricef.value, form.discountf.value, form.instockf.value, imagesaver, form.categoryf.value, form.weightf.value, form.lengthf.value, form.widthf.value, form.heightf.value)
             card.create()
             storage.cards.push(card)
             storage.save()

@@ -105,6 +105,8 @@ let carttext = document.querySelector("#carttext")
                 image.src = this.#image
                 let name = clone.querySelector("#name")
                 name.innerHTML = this.#name
+                let category = clone.querySelector("#category")
+                category.innerHTML = this.#category
                 let about = clone.querySelector("#about")
                 about.innerHTML = this.#about
                 let rating = clone.querySelector("#rating")
@@ -324,6 +326,13 @@ let carttext = document.querySelector("#carttext")
         {
             let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height)
             card.create()
+            for (let j = 0; j<=i;j++)
+            {
+                if (i==j)
+                    document.querySelector("#filter").insertAdjacentHTML("beforeend", `<option value="${info[i].category}">${info[i].category}</option>`)
+                if (info[i].category==info[j].category)
+                    break;
+            }
         }
         }
         
@@ -367,3 +376,4 @@ let carttext = document.querySelector("#carttext")
                     card.create(card.category);
             }
         });
+

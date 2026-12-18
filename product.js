@@ -1,9 +1,5 @@
 
-let test=document.querySelector("#test");
 
-
-
-//real---------------------------------
 let tocartbut = document.querySelector("#tocart")
 
 let productname=window.location.hash.substring(1);;
@@ -16,6 +12,7 @@ for (let i = 0; i<info.length; i++)
 {
     if (info[i].name==productname)
     {
+        console.log(info[i].height)
         product=info[i];
         product.instock=(product.amount>0);
         break;
@@ -23,79 +20,76 @@ for (let i = 0; i<info.length; i++)
 }
 
  let cartstorage = {
-            cardsincart:[],
-             add(card){
-                this.cardsincart.push(product)
-                
-                
+    cardsincart:[],
+        add(card){
+        this.cardsincart.push(product)
+        
+        
+        this.save()
+    },
+    remove(card){
+        for(let i=0;i<this.cardsincart.length;i++){
+            if(card.about == this.cardsincart[i].about && card.amount == this.cardsincart[i].amount && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
+                this.cardsincart.splice(i, 1)
                 this.save()
-            },
-            remove(card){
-                for(let i=0;i<this.cardsincart.length;i++){
-                    if(card.about == this.cardsincart[i].about && card.amount == this.cardsincart[i].amount && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
-                        this.cardsincart.splice(i, 1)
-                        this.save()
-                    }
-                }
-                
-            },
-            checkincart(product){
-                 if(localStorage.getItem("cardsincart") != null){
-                let cardsinc = JSON.parse(localStorage.getItem("cardsincart"))
-                carttext.textContent = cardsinc.length
-                for(let i=0;i<cardsinc.length;i++){
-                    cartstorage.cardsincart.push(cardsinc[i])
-                }
-               
             }
-                for(let i=0;i<this.cardsincart.length;i++){
-                    console.log(product.name)
-                    console.log(this.cardsincart[i].name)
-                    if(product.name == this.cardsincart[i].name){
-                        return true
-                    }
-                }
-                return false
-            },
-            save(){
-                carttext.textContent = this.cardsincart.length
-                localStorage.setItem("cardsincart", JSON.stringify(this.cardsincart))
-            },
         }
-        if(cartstorage.checkincart(product)){
-
-                    tocartbut.classList.add("incart")
-                    tocartbut.textContent = "In cart"
-                    console.log("1")
-                }
-    else{
-            console.log(product.name)
-            for(let i=0;i<cartstorage.cardsincart.length;i++)
-            {
-                console.log(cartstorage.cardsincart[i].name)
+        
+    },
+    checkincart(product){
+            if(localStorage.getItem("cardsincart") != null){
+        let cardsinc = JSON.parse(localStorage.getItem("cardsincart"))
+        carttext.textContent = cardsinc.length
+        for(let i=0;i<cardsinc.length;i++){
+            cartstorage.cardsincart.push(cardsinc[i])
+        }
+        
+    }
+        for(let i=0;i<this.cardsincart.length;i++){
+            if(product.name == this.cardsincart[i].name){
+                return true
             }
-                    tocartbut.classList.add("tocart")
-                    tocartbut.textContent = "Add to cart"
-                    console.log("0")
-                }  
+        }
+        return false
+    },
+    save(){
+        carttext.textContent = this.cardsincart.length
+        localStorage.setItem("cardsincart", JSON.stringify(this.cardsincart))
+    },
+}
+if(cartstorage.checkincart(product)){
+
+            tocartbut.classList.add("incart")
+            tocartbut.textContent = "In cart"
+            console.log("1")
+        }
+else{
+    console.log(product.name)
+    for(let i=0;i<cartstorage.cardsincart.length;i++)
+    {
+        console.log(cartstorage.cardsincart[i].name)
+    }
+    tocartbut.classList.add("tocart")
+    tocartbut.textContent = "Add to cart"
+    console.log("0")
+}  
 tocartbut.addEventListener("click", function(){
      if(tocartbut.classList.contains("tocart")){
-                        tocartbut.classList.remove("tocart")
-                        tocartbut.classList.add("incart")
-                        tocartbut.textContent = "In cart"
-                        cartstorage.add(product)
-                        
-                    }
-                    else{
-                       tocartbut.classList.add("tocart")
-                        tocartbut.classList.remove("incart")
-                        tocartbut.textContent = "Add to cart"
-                        cartstorage.remove(product)
-                    }
-                    
-                })
+        tocartbut.classList.remove("tocart")
+        tocartbut.classList.add("incart")
+        tocartbut.textContent = "In cart"
+        cartstorage.add(product)
+        
+    }
+    else{
+    tocartbut.classList.add("tocart")
+        tocartbut.classList.remove("incart")
+        tocartbut.textContent = "Add to cart"
+        cartstorage.remove(product)
+    }
     
-
+})
+    
 
 
 

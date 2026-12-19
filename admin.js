@@ -120,16 +120,19 @@
                 }
                 let price = clone.querySelector("#dprice")
                 let nodprice = clone.querySelector("#rprice")
+                let baseprice=Number.parseFloat(this.#price).toFixed(2);
                 if(this.#discount>0)
                 {
+                    let newprice=this.#price-this.#discount/100*this.#price;
+                    newprice=Number.parseFloat(newprice).toFixed(2);
+                    Number.parseFloat(newprice).toFixed(2);
+                    price.innerHTML = `${newprice}$`
                     
-                price.innerHTML = `${this.#price-this.#discount/100*this.#price}$`
-                
-                nodprice.innerHTML = `${this.#price}$`
+                    nodprice.innerHTML = `${baseprice}$`
                 }
                 else{
-                price.innerHTML = `${this.#price}$`
-                nodprice.innerHTML = "&nbsp"
+                    price.innerHTML = `${baseprice}$`
+                    nodprice.innerHTML = "&nbsp"
                 }
                 
                 let instock = clone.querySelector("#instock") 

@@ -319,6 +319,14 @@ let carttext = document.querySelector("#carttext")
                 popupdiv.append(clone)
             }}
         })
+        let order = document.querySelector("#order")
+        order.addEventListener("click", function(){
+            popup.style.display = "none"
+            let cards = document.querySelectorAll("#cartcard")
+            cards.forEach(element => {
+                element.remove()
+            });
+        })
         /*let arr =[]
         for(let i =0;i<products.length;i++){
             let item=products[i];

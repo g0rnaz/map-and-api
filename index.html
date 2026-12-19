@@ -9,7 +9,7 @@
 <body>
     <div class = "popup" id = "popup">
         <div class = "popupdiv" id = "popupdiv">
-
+            <span class = "close" id = "close">x</span>
         </div>
     </div>
     <a href="admin.html">admin</a>
@@ -42,12 +42,15 @@
     </div>
     </template> 
     <template id = "template2">
-        <div>
+        <div id = "cartcard">
         <img id = "img2" class = "popupimg">
         <span id = "name"></span>
-            <button><</button>
+        <div class = "button1">
+            <button id = "decrease"><</button>
             <input type = "text" id = "amount" pattern="^\d$">
-            <button>></button>
+            <button id = "increase">></button>
+        </div>
+            
             <img src = "https://cdn-icons-png.flaticon.com/512/860/860829.png" id = "trash" class = "trash">
         </div>
     </template>

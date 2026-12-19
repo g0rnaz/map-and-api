@@ -247,12 +247,45 @@ let carttext = document.querySelector("#carttext")
         let cart = document.querySelector("#cart")
         let popup = document.querySelector("#popup")
         let popupdiv = document.querySelector("#popupdiv")
+        let close = document.querySelector("#close")
+        close.addEventListener("click", function(){
+            popup.style.display = "none"
+            let cards = document.querySelectorAll("#cartcard")
+            cards.forEach(element => {
+                element.remove()
+            });
+        })
         cart.addEventListener("click", function(){
             popup.style.display = "flex"
             for(let i =0;i<cartstorage.cardsincart.length;i++){
                 let clone = template2.content.cloneNode(true)
                 let div = clone.querySelector("div")
+                let increase = clone.querySelector("#increase")
+                let decrease = clone.querySelector("#decrease")
+                let amount1 = clone.querySelector("#amount")
                 let img = clone.querySelector("img")
+                amount1.addEventListener("change", ()=>{
+                    if(amount1.value > cartstorage.cardsincart[i].amount)
+                    {
+                        amount1.value = cartstorage.cardsincart[i].amount
+                    }
+                    else if(amount1.value <=0){
+                        amount1.value = 1
+                    }
+                })
+                increase.addEventListener("click", ()=>{
+                    amount1.value++
+                    if(amount1.value > cartstorage.cardsincart[i].amount)
+                    {
+                        amount1.value = cartstorage.cardsincart[i].amount
+                    }
+                })
+                decrease.addEventListener("click", ()=>{
+                    amount1.value--
+                    if(amount1.value <=0){
+                        amount1.value = 1
+                    }
+                })
                 img.src = cartstorage.cardsincart[i].image
                 let text = clone.querySelector("#name")
                 text.textContent = cartstorage.cardsincart[i].name

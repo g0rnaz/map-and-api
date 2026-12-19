@@ -157,9 +157,12 @@ body{
 }
 .popupdiv{
     display: flex;
+    position: relative;
     flex-direction: column;
     background-color: #fff;
     width: auto;
+    min-width: 50vw;
+    min-height: 10vh;
     max-width: 90vw;
     max-height: 80vh;
     padding: 24px;
@@ -180,8 +183,21 @@ body{
     height:50px;
 }
 .trash{
+
+    position: absolute;
+    right:10px;
     width:30px;
     height:30px;
 }
+.button1{
+    margin-left: auto;
+    margin-right: 50px;
+}
+.close{
+    margin-left: auto;
+    font-size: 40px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
 
     

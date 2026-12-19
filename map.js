@@ -150,7 +150,7 @@ data.forEach(element => {
         break;}
         case "Store":{
         let marker = L.marker([element.Latitude, element.Longitude], {
-            icon: postomat
+            icon: store
         }).addTo(group);
         marker.bindPopup(()=>{
             return htmltext

@@ -1,5 +1,4 @@
 
-         const template = document.querySelector("template")
          const map = L.map('map', {
 	center: [46.4825, 30.7233],
 	zoom: 13,

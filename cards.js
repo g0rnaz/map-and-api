@@ -320,12 +320,15 @@ let carttext = document.querySelector("#carttext")
             }}
         })
         let order = document.querySelector("#order")
+        letorderpopup = document.querySelector("#orderpopup")
         order.addEventListener("click", function(){
             popup.style.display = "none"
+            orderpopup.style.display = "flex"
             let cards = document.querySelectorAll("#cartcard")
             cards.forEach(element => {
                 element.remove()
             });
+
         })
         /*let arr =[]
         for(let i =0;i<products.length;i++){

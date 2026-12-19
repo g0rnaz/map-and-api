@@ -44,48 +44,50 @@
         </div>
         <button class = "orderbut" id = "order">order</button>
     </div>
-    <a href="admin.html">admin</a>
-    <br>
-    <label for="filter">Filter: </label>
-    <select name="filter"id="filter">
-        <option value="All">All</option>
-    </select>
-    <br>
-    <div class = "cart" id = "cart"><img src = "https://cdn-icons-png.flaticon.com/512/1413/1413908.png" class = "cartimg" ><div class = "carttext" id = "carttext">0</div></div>
-    <template>
-        <div class = "card" id = "card">
-    <div class = "images">
-        <img class = "like" src = "img/Vector.png">
-        <a><img class = "image" id = "image"></a>
-    </div >
-    <div class = "text">
-        <a class = "font1" id = "name">name</a>
-        <h6 class = "category" id = "category">category</h6>
-        <p class = "font2" id = "about">about</p>
-        <span id = "rating" class = 'stars'>★★★★★</span>
-        <p class = "font4" id = "rprice">100$</p>
-        <p class = "font3" id = 'dprice'>50$</p>
-        <div>
-            <div id = 'instock'></div>
-            <span class = "font5">in stock</span>
+    <div id="main">
+        <a href="admin.html">admin</a>
+        <br>
+        <label for="filter">Filter: </label>
+        <select name="filter"id="filter">
+            <option value="All">All</option>
+        </select>
+        <br>
+        <div class = "cart" id = "cart"><img src = "https://cdn-icons-png.flaticon.com/512/1413/1413908.png" class = "cartimg" ><div class = "carttext" id = "carttext">0</div></div>
+        <template>
+            <div class = "card" id = "card">
+        <div class = "images">
+            <img class = "like" src = "img/Vector.png">
+            <a><img class = "image" id = "image"></a>
         </div>
-        <div id = "cardbut">Add to cart</div>
+        <div class = "text">
+            <a class = "font1" id = "name">name</a>
+            <h6 class = "category" id = "category">category</h6>
+            <p class = "font2" id = "about">about</p>
+            <span id = "rating" class = 'stars'>★★★★★</span>
+            <p class = "font4" id = "rprice">100$</p>
+            <p class = "font3" id = 'dprice'>50$</p>
+            <div>
+                <div id = 'instock'></div>
+                <span class = "font5">in stock</span>
+            </div>
+            <div id = "cardbut">Add to cart</div>
+            </div>
         </div>
+        </template> 
+        <template id = "template2">
+            <div id = "cartcard">
+            <img id = "img2" class = "popupimg">
+            <span id = "name"></span>
+            <div class = "button1">
+                <button id = "decrease"><</button>
+                <input type = "text" id = "amount" pattern="^\d+$" value="1">
+                <button id = "increase">></button>
+            </div>
+                
+                <img src = "https://cdn-icons-png.flaticon.com/512/860/860829.png" id = "trash" class = "trash">
+            </div>
+        </template>
     </div>
-    </template> 
-    <template id = "template2">
-        <div id = "cartcard">
-        <img id = "img2" class = "popupimg">
-        <span id = "name"></span>
-        <div class = "button1">
-            <button id = "decrease"><</button>
-            <input type = "text" id = "amount" pattern="^\d+$" value="1">
-            <button id = "increase">></button>
-        </div>
-            
-            <img src = "https://cdn-icons-png.flaticon.com/512/860/860829.png" id = "trash" class = "trash">
-        </div>
-    </template>
     <script src = "cards.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src = "map.js"></script>

@@ -116,16 +116,19 @@ let carttext = document.querySelector("#carttext")
                 }
                 let price = clone.querySelector("#dprice")
                 let nodprice = clone.querySelector("#rprice")
+                let baseprice=Number.parseFloat(this.#price).toFixed(2);
                 if(this.#discount>0)
                 {
+                    let newprice=this.#price-this.#discount/100*this.#price;
+                    newprice=Number.parseFloat(newprice).toFixed(2);
+                    Number.parseFloat(newprice).toFixed(2);
+                    price.innerHTML = `${newprice}$`
                     
-                price.innerHTML = `${this.#price-this.#discount/100*this.#price}$`
-                
-                nodprice.innerHTML = `${this.#price}$`
+                    nodprice.innerHTML = `${baseprice}$`
                 }
                 else{
-                price.innerHTML = `${this.#price}$`
-                nodprice.innerHTML = "&nbsp"
+                    price.innerHTML = `${baseprice}$`
+                    nodprice.innerHTML = "&nbsp"
                 }
                 let instock = clone.querySelector("#instock") 
                 if(this.#instock)
@@ -167,7 +170,7 @@ let carttext = document.querySelector("#carttext")
                     button.textContent = "Add to cart"
                     console.log("0")
                 }
-                document.body.append(clone)
+                document.querySelector("#main").append(clone)
             }
             returnj(){
                 let ret = {name:this.#name, about:this.#about, stars:this.#stars, price:this.#price, discount:this.#discount, amount:this.#amount, image:this.#image, category:this.#category, weight:this.#weight, length:this.#length, width:this.#width, height:this.#height}

@@ -101,6 +101,8 @@ if (!product)
 else
 {
     let newprice=product.price-product.discount/100*product.price;
+    newprice=Number.parseFloat(newprice).toFixed(2);
+    let baseprice=Number.parseFloat(product.price).toFixed(2);
     document.querySelector("#image img").src=product.image;
     document.querySelector("#name").textContent=product.name;
     if (!product.instock)
@@ -114,7 +116,7 @@ else
     document.querySelector("#price").textContent=newprice+"$";
     if (product.discount>0)
     {
-        document.querySelector("#baseprice").textContent=product.price+"$";
+        document.querySelector("#baseprice").textContent=baseprice+"$";
         document.querySelector("#price").classList.add("discountprice");
         document.querySelector("#discount").textContent="-"+product.discount+"%";
     } else document.querySelector("#discount").style.display="none";

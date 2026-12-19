@@ -1,132 +1,132 @@
 body{
-        padding: 0px;
-        margin:0px;
-        background-color: #F8F8F8;
-    }
-    .like{
-        right:0;
-        padding: 10px;
-        position:absolute;
-        width: 15%;
-        height: auto;
-        cursor: pointer;
-    }
-    .image{
-        max-width: 100%;
-        height: auto;
-        
-    }
-    .images{
-        width: 100%;
-        height: 70%;
-        position: relative;
-    }
-    .text{
-        padding:10px;
-        height:30%;
-    }
-    .card{
-        width: 250px;
-        height: 70%;
-        background-color: white;
-        margin:5px;
-        display: inline-block;
-    }
-    .green{
-        width:5px;
-        height:5px;
-        background-color: green;
-        border-radius: 10px;
-        display: inline-block;
-    }
-    .red{
-        width:5px;
-        height:5px;
-        background-color: red;
-        border-radius: 10px;
-        display: inline-block;
-    }
-    .font1{
-        font-family: 'Courier New', Courier, monospace;
-        font-weight: bold;
-        font-size: 30px;
-        padding: 0px;
-        margin:0px;
-        text-decoration: none;
-        color:black;
-    }
+    padding: 0px;
+    margin:0px;
+    background-color: #F8F8F8;
+}
+.like{
+    right:0;
+    padding: 10px;
+    position:absolute;
+    width: 15%;
+    height: auto;
+    cursor: pointer;
+}
+.image{
+    max-width: 100%;
+    height: auto;
     
-    .font2{
-        font-weight: 300;
-        padding: 0px;
-        margin:0px;
-        font-family: sans-serif;
-    }
-    .font3{
-        font-weight: bold;
-        font-size: 30px;
-        padding: 0px;
-        margin:0px;
-        font-family: sans-serif;
-    }
-    .font4{
-        font-weight: bold;
-        font-size: 20px;
-        padding: 0px;
-        margin:0px;
-        opacity: 0.5;
-        text-decoration: line-through;
-        font-family: sans-serif;
-    }
-    .font5{
-        padding: 5px;
-    }
-    .category{
-        font-family: sans-serif;
-        margin:0px;
-        padding:0px;
-    }
-    .stars{
-        padding-right: 5px;
-        font-size: 25px;
-        color: goldenrod;
-    }
+}
+.images{
+    width: 100%;
+    height: 70%;
+    position: relative;
+}
+.text{
+    padding:10px;
+    height:30%;
+}
+.card{
+    width: 250px;
+    height: 70%;
+    background-color: white;
+    margin:5px;
+    display: inline-block;
+}
+.green{
+    width:5px;
+    height:5px;
+    background-color: green;
+    border-radius: 10px;
+    display: inline-block;
+}
+.red{
+    width:5px;
+    height:5px;
+    background-color: red;
+    border-radius: 10px;
+    display: inline-block;
+}
+.font1{
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 30px;
+    padding: 0px;
+    margin:0px;
+    text-decoration: none;
+    color:black;
+}
 
-    .tocart{
-        background-color: #00A046;
-        color: white;
-        padding: 8px;
-        font-size: 20px;
-        margin: 8px;
-        font-family: sans-serif;
-        font-weight: bold;
-        border-radius: 4px;
-        text-align: center;
-        cursor: pointer;
-    }
-    .incart{
-        background-color: #7d8a83;
-        color: rgb(0, 0, 0);
-        padding: 8px;
-        font-size: 20px;
-        margin: 8px;
-        font-family: sans-serif;
-        font-weight: bold;
-        border-radius: 4px;
-        text-align: center;
-        cursor: pointer;
-    }
-    .cart{
-        float: right;
-        margin:20px;
-        display: flex;
-        position: relative;
-    }
-    .cartimg{
-        width:30px;
-        height:30px;
-    }
-    .carttext {
+.font2{
+    font-weight: 300;
+    padding: 0px;
+    margin:0px;
+    font-family: sans-serif;
+}
+.font3{
+    font-weight: bold;
+    font-size: 30px;
+    padding: 0px;
+    margin:0px;
+    font-family: sans-serif;
+}
+.font4{
+    font-weight: bold;
+    font-size: 20px;
+    padding: 0px;
+    margin:0px;
+    opacity: 0.5;
+    text-decoration: line-through;
+    font-family: sans-serif;
+}
+.font5{
+    padding: 5px;
+}
+.category{
+    font-family: sans-serif;
+    margin:0px;
+    padding:0px;
+}
+.stars{
+    padding-right: 5px;
+    font-size: 25px;
+    color: goldenrod;
+}
+
+.tocart{
+    background-color: #00A046;
+    color: white;
+    padding: 8px;
+    font-size: 20px;
+    margin: 8px;
+    font-family: sans-serif;
+    font-weight: bold;
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+}
+.incart{
+    background-color: #7d8a83;
+    color: rgb(0, 0, 0);
+    padding: 8px;
+    font-size: 20px;
+    margin: 8px;
+    font-family: sans-serif;
+    font-weight: bold;
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+}
+.cart{
+    top: 96px;
+    right: 128px;
+    position: fixed;
+    cursor: pointer;
+}
+.cartimg{
+    width:30px;
+    height:30px;
+}
+.carttext {
   position: absolute;
   top: -6px;
   right: -8px;
@@ -189,6 +189,7 @@ body{
     right:10px;
     width:30px;
     height:30px;
+    cursor: pointer;
 }
 .button1{
     margin-left: auto;
@@ -198,6 +199,7 @@ body{
     margin-left: auto;
     font-size: 40px;
     font-family: 'Courier New', Courier, monospace;
+    cursor: pointer;
 }
 .orderbut{
     display: flex;
@@ -224,4 +226,17 @@ body{
     width: 100%;
     height: 300px;
 }
-    
+
+label{
+    font-family: sans-serif;
+}
+#filter{
+    background-color: unset;
+    border: #d3d3d3 1px solid;
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+#main{
+    padding-left: 5%;
+    padding-right: 5%;
+}

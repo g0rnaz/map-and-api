@@ -324,6 +324,9 @@ let carttext = document.querySelector("#carttext")
         order.addEventListener("click", function(){
             popup.style.display = "none"
             orderpopup.style.display = "flex"
+            setTimeout(() => {
+  window.maap?.invalidateSize();
+}, 0);
             let cards = document.querySelectorAll("#cartcard")
             cards.forEach(element => {
                 element.remove()

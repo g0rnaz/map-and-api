@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="card.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
     <div class = "popup" id = "popup">
@@ -78,7 +79,7 @@
         <span id = "name"></span>
         <div class = "button1">
             <button id = "decrease"><</button>
-            <input type = "text" id = "amount" pattern="^\d$" value="1">
+            <input type = "text" id = "amount" pattern="^\d+$" value="1">
             <button id = "increase">></button>
         </div>
             
@@ -86,7 +87,6 @@
         </div>
     </template>
     <script src = "cards.js"></script>
-    <script src = "preloader.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src = "map.js"></script>
     

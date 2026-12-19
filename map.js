@@ -218,3 +218,4 @@ cities.forEach(element => {
 });
 }
 search()
+window.maap = map;

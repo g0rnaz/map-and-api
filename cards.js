@@ -156,11 +156,13 @@ let carttext = document.querySelector("#carttext")
                     }
                 })
                 if(cartstorage.checkincart(this)){
+                    button.classList.remove("tocart")
                     button.classList.add("incart")
                     button.textContent = "In cart"
                     console.log("1")
                 }
                 else{
+                    button.classList.remove("incart")
                     button.classList.add("tocart")
                     button.textContent = "Add to cart"
                     console.log("0")
@@ -256,6 +258,9 @@ let carttext = document.querySelector("#carttext")
             });
         })
         cart.addEventListener("click", function(){
+            if(cartstorage.cardsincart.length>0){
+
+            
             popup.style.display = "flex"
             for(let i =0;i<cartstorage.cardsincart.length;i++){
                 let clone = template2.content.cloneNode(true)
@@ -289,13 +294,30 @@ let carttext = document.querySelector("#carttext")
                 img.src = cartstorage.cardsincart[i].image
                 let text = clone.querySelector("#name")
                 text.textContent = cartstorage.cardsincart[i].name
+                let saver = cartstorage.cardsincart[i]
                 let trash = clone.querySelector("#trash")
                 trash.addEventListener("click", ()=>{
+                    
                     div.remove()
-                    cartstorage.removebyindex(cartstorage.cardsincart.indexOf(cartstorage.cardsincart[i]))
+                    console.log(saver)
+                    cartstorage.remove(saver)
+                    let cards = document.querySelectorAll("#card")
+               for(let i=0;i<cards.length;i++){
+                cards[i].remove()
+               }
+               if(localStorage.getItem("cards") != null)
+        {
+        let info = JSON.parse(localStorage.getItem("cards"))
+
+        for(let i=0;i<info.length;i++)
+        {
+            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height)
+            card.create()
+        }
+        }
                 })
                 popupdiv.append(clone)
-            }
+            }}
         })
         /*let arr =[]
         for(let i =0;i<products.length;i++){
@@ -333,11 +355,8 @@ let carttext = document.querySelector("#carttext")
                 
             },
             removebyindex(index){
-                for(let i=0;i<this.cardsincart.length;i++){
-                    console.log(this.cardsincart[i])
                        this.cardsincart.splice(index, 1)
                         this.save()
-                }
                 
             },
             checkincart(card){
@@ -353,7 +372,7 @@ let carttext = document.querySelector("#carttext")
                 localStorage.setItem("cardsincart", JSON.stringify(this.cardsincart))
             },
         }
-       /* for(let i=0;i<arr.length;i++){
+       /*for(let i=0;i<arr.length;i++){
             storage.add(arr[i])
         }*/
         try{

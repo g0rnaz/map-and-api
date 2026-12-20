@@ -105,6 +105,7 @@ else
     let baseprice=Number.parseFloat(product.price).toFixed(2);
     document.querySelector("#image img").src=product.image;
     document.querySelector("#name").textContent=product.name;
+    document.querySelector("#category").textContent=product.category;
     if (!product.instock)
     {
         document.querySelector("#instock").textContent="Out of stock";

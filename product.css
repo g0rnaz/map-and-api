@@ -1,7 +1,9 @@
 body{
+    background-color: #F8F8F8;
+}
+#main{
     display: flex;
     justify-content: center;
-    background-color: #F8F8F8;
 }
 
 #product{
@@ -96,11 +98,11 @@ body{
     text-align: center;
     cursor: pointer;
 }
-.cart {
-  float: right;
-  margin: 20px;
-  display: inline-flex;
-  position: relative;
+.cart{
+    top: 96px;
+    right: 128px;
+    position: fixed;
+    cursor: pointer;
 }
 .cartimg {
   width: 30px;
@@ -123,4 +125,16 @@ body{
   border-radius: 50px;
 }
 
-    
+#back{
+    padding: 16px;
+    padding-left: 6%;
+}
+#back a{
+    color: black;
+    font-family: sans-serif;
+}
+#category{
+    font-family: sans-serif;
+    margin:0px;
+    padding:0px;
+}

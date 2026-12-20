@@ -1,6 +1,54 @@
+
 let template = document.querySelector("template")
 let template2 = document.querySelector("#template2")
-let carttext = document.querySelector("#carttext")
+let carttext = document.querySelector("#carttext");
+filterselect=document.querySelector("#filter");
+let cartstorage = {
+        
+            cardsincart:[],
+            
+            add(card){
+                this.cardsincart.push(card.returnj())
+                this.cardsincart[this.cardsincart.length-1].amount =1
+                this.save()
+            },
+            remove(card){
+                for(let i=0;i<this.cardsincart.length;i++){
+                    if(card.about == this.cardsincart[i].about && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
+                        this.cardsincart.splice(i, 1)
+                        this.save()
+                    }
+                }
+                
+            },
+            removebyindex(index){
+                       this.cardsincart.splice(index, 1)
+                        this.save()
+                
+            },
+            checkincart(card){
+                for(let i=0;i<this.cardsincart.length;i++){
+                    if(card.about == this.cardsincart[i].about && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
+                        return true
+                    }
+                }
+                return false
+            },
+            save(){
+                carttext.textContent = this.cardsincart.length
+                localStorage.setItem("cardsincart", JSON.stringify(this.cardsincart))
+            },
+        }
+        
+        if(localStorage.getItem("cardsincart") != null){
+                let cardsinc = JSON.parse(localStorage.getItem("cardsincart"))
+                carttext.textContent = cardsinc.length
+                for(let i=0;i<cardsinc.length;i++){
+                    cartstorage.cardsincart.push(cardsinc[i])
+                }
+            }
+
+
         class Card{
             #name
             #about 
@@ -266,43 +314,57 @@ let carttext = document.querySelector("#carttext")
             
             popup.style.display = "flex"
             for(let i =0;i<cartstorage.cardsincart.length;i++){
+                let saver = cartstorage.cardsincart[i]
                 let clone = template2.content.cloneNode(true)
                 let div = clone.querySelector("div")
                 let increase = clone.querySelector("#increase")
                 let decrease = clone.querySelector("#decrease")
                 let amount1 = clone.querySelector("#amount")
+                amount1.value = saver.amount
                 let img = clone.querySelector("img")
+                let instorage
+                for(let j =0; j<storage.cards.length;j++){
+                    if(storage.cards[j].name == saver.name){
+                        instorage = storage.cards[j]
+                    }
+                }
+                
                 amount1.addEventListener("change", ()=>{
-                    if(amount1.value > cartstorage.cardsincart[i].amount)
+                    if(amount1.value > instorage.amount)
                     {
-                        amount1.value = cartstorage.cardsincart[i].amount
+                        amount1.value = instorage.amount
                     }
                     else if(amount1.value <=0){
                         amount1.value = 1
                     }
+                   saver.amount = Number(amount1.value)
+                    cartstorage.save()
                 })
                 increase.addEventListener("click", ()=>{
                     amount1.value++
-                    if(amount1.value > cartstorage.cardsincart[i].amount)
+                    if(amount1.value > instorage.amount)
                     {
-                        amount1.value = cartstorage.cardsincart[i].amount
+                        amount1.value = instorage.amount
                     }
+                    saver.amount = Number(amount1.value)
+                    cartstorage.save()
                 })
                 decrease.addEventListener("click", ()=>{
                     amount1.value--
                     if(amount1.value <=0){
                         amount1.value = 1
                     }
+                    saver.amount = Number(amount1.value)
+                    cartstorage.save()
                 })
-                img.src = cartstorage.cardsincart[i].image
+                img.src = saver.image
                 let text = clone.querySelector("#name")
-                text.textContent = cartstorage.cardsincart[i].name
-                let saver = cartstorage.cardsincart[i]
+                text.textContent = saver.name
+                
                 let trash = clone.querySelector("#trash")
                 trash.addEventListener("click", ()=>{
                     
                     div.remove()
-                    console.log(saver)
                     cartstorage.remove(saver)
                     let cards = document.querySelectorAll("#card")
                for(let i=0;i<cards.length;i++){
@@ -323,9 +385,10 @@ let carttext = document.querySelector("#carttext")
             }}
         })
         let order = document.querySelector("#order")
-        letorderpopup = document.querySelector("#orderpopup")
+        let orderpopup = document.querySelector("#orderpopup")
         order.addEventListener("click", function(){
             popup.style.display = "none"
+            let incartamount = document.querySelectorAll("#amount")
             orderpopup.style.display = "flex"
             setTimeout(() => {
   window.maap?.invalidateSize();
@@ -336,6 +399,10 @@ let carttext = document.querySelector("#carttext")
             });
 
         })
+         let close1 = document.querySelector("#close1")
+        close1.addEventListener("click", function(){
+            orderpopup.style.display = "none"
+        })
         /*let arr =[]
         for(let i =0;i<products.length;i++){
             let item=products[i];
@@ -343,7 +410,10 @@ let carttext = document.querySelector("#carttext")
             
             arr.push(one)
         }*/
-        
+        let orderform = document.querySelector("#orderform")
+        orderform.addEventListener("submit", function(){
+
+        })
         let storage = {
             cards:[],
             add(card){
@@ -354,53 +424,12 @@ let carttext = document.querySelector("#carttext")
                 localStorage.setItem("cards", JSON.stringify(this.cards))
             },
         }
-        let cartstorage = {
-            cardsincart:[],
-            add(card){
-                this.cardsincart.push(card.returnj())
-                
-                
-                this.save()
-            },
-            remove(card){
-                for(let i=0;i<this.cardsincart.length;i++){
-                    if(card.about == this.cardsincart[i].about && card.amount == this.cardsincart[i].amount && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
-                        this.cardsincart.splice(i, 1)
-                        this.save()
-                    }
-                }
-                
-            },
-            removebyindex(index){
-                       this.cardsincart.splice(index, 1)
-                        this.save()
-                
-            },
-            checkincart(card){
-                for(let i=0;i<this.cardsincart.length;i++){
-                    if(card.about == this.cardsincart[i].about && card.amount == this.cardsincart[i].amount && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
-                        return true
-                    }
-                }
-                return false
-            },
-            save(){
-                carttext.textContent = this.cardsincart.length
-                localStorage.setItem("cardsincart", JSON.stringify(this.cardsincart))
-            },
-        }
+        
        /*for(let i=0;i<arr.length;i++){
             storage.add(arr[i])
         }*/
         try{
         window.addEventListener("load", function(){
-            if(localStorage.getItem("cardsincart") != null){
-                let cardsinc = JSON.parse(localStorage.getItem("cardsincart"))
-                carttext.textContent = cardsinc.length
-                for(let i=0;i<cardsinc.length;i++){
-                    cartstorage.cardsincart.push(cardsinc[i])
-                }
-            }
         if(localStorage.getItem("cards") != null)
         {
         let info = JSON.parse(localStorage.getItem("cards"))
@@ -409,6 +438,7 @@ let carttext = document.querySelector("#carttext")
         {
             let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height)
             card.create()
+            storage.cards.push(card)
             for (let j = 0; j<=i;j++)
             {
                 if (i==j)
@@ -445,7 +475,7 @@ let carttext = document.querySelector("#carttext")
             
         })
         //фильтр
-        filterselect=document.querySelector("#filter");
+        
         filterselect.addEventListener("input", function(e) {
             let cardlist=document.querySelectorAll(".card");
             for(let i =0;i<cardlist.length;i++){

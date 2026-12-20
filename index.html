@@ -16,14 +16,14 @@
     </div>
     <div class = "popup" id = "orderpopup">
         <div class = "popupdiv" id = "orderpopupdiv">
-            <span class = "close" id = "close">x</span>
-            <form class="orderform">
+            <span class = "close" id = "close1">x</span>
+            <form class="orderform" id = "orderform">
                 <label>name</label>
                 <input name = "name" id = "name" required>
                 <label>surname</label>
                 <input name = "surname" id = "surname" required>
                 <label>phone</label>
-                <input name = "phone" id = "phone" required>
+                <input name = "phone" id = "phone" required pattern="\+380\d{9}">
                 <label>card number</label>
                 <input name = "cardnumber" id = "cardnumber" placeholder="0000 0000 0000 0000" required pattern="^([0-9]{4}( )?){4}$">
                 <label>card expiry</label>
@@ -88,9 +88,9 @@
             </div>
         </template>
     </div>
-    <script src = "cards.js"></script>
+    <script src = "cards.js" defer ></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src = "map.js"></script>
+    <script src = "map.js" defer ></script>
     
 </body>
 </html>

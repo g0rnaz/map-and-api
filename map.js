@@ -1,4 +1,34 @@
 
+    console.log(cartstorage.cardsincart)
+    console.log(cartstorage.cardsincart.length)
+    let maxweight=0;
+    let totalweight=0
+    let maxwidth=0
+    let maxheight=0
+    let maxlength=0
+    for(let i=0;i<cartstorage.cardsincart.length;i++){
+        totalweight = cartstorage.cardsincart[i].weight*cartstorage.cardsincart[i].amount
+        if(maxweight<cartstorage.cardsincart[i].weight)
+        {
+            maxweight = cartstorage.cardsincart[i].weight
+        }
+        if(maxwidth<cartstorage.cardsincart[i].width)
+        {
+            maxwidth = cartstorage.cardsincart[i].width
+        }
+        if(maxheight<cartstorage.cardsincart[i].height)
+        {
+            maxheight = cartstorage.cardsincart[i].height
+        }
+        if(maxlength<cartstorage.cardsincart[i]["length"])
+        {
+            maxlength = cartstorage.cardsincart[i]["length"]
+        }
+        console.log(maxheight)
+    }
+    console.log(maxheight)
+    let dimensions = [maxheight, maxlength, maxwidth].sort((a,b)=>a-b)
+    console.log(dimensions)
          const map = L.map('map', {
 	center: [46.4825, 30.7233],
 	zoom: 13,
@@ -115,7 +145,8 @@ console.log(data)
 
 
 data.forEach(element => {
-  if((parcel.weight<=element.PlaceMaxWeightAllowed || parcel.weight<=element.TotalMaxWeightAllowed || (element.PlaceMaxWeightAllowed == 0 && element.TotalMaxWeightAllowed == 0)) && parcel.height<=element.ReceivingLimitationsOnDimensions.Height && parcel.width<=element.ReceivingLimitationsOnDimensions.Width && parcel.length<=element.ReceivingLimitationsOnDimensions.Length){
+    let novadimensions = [element.ReceivingLimitationsOnDimensions.Height, element.ReceivingLimitationsOnDimensions.Length, element.ReceivingLimitationsOnDimensions.Width].sort((a,b)=>a-b)
+  if((maxweight<=element.PlaceMaxWeightAllowed || element.PlaceMaxWeightAllowed == 0)&&(totalweight<=element.TotalMaxWeightAllowed || element.TotalMaxWeightAllowed == 0) && dimensions[0]<=novadimensions[0] && dimensions[1]<=novadimensions[1] && dimensions[2]<=novadimensions[2]){
     console.log("3")
     let htmltext = `
     <p>${element.Description}</p>

@@ -19,77 +19,79 @@ for (let i = 0; i<info.length; i++)
     }
 }
 
- let cartstorage = {
-    cardsincart:[],
-        add(card){
-        this.cardsincart.push(product)
-        
-        
-        this.save()
-    },
-    remove(card){
-        for(let i=0;i<this.cardsincart.length;i++){
-            if(card.about == this.cardsincart[i].about && card.amount == this.cardsincart[i].amount && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
-                this.cardsincart.splice(i, 1)
-                this.save()
-            }
-        }
-        
-    },
-    checkincart(product){
-            if(localStorage.getItem("cardsincart") != null){
-        let cardsinc = JSON.parse(localStorage.getItem("cardsincart"))
-        carttext.textContent = cardsinc.length
-        for(let i=0;i<cardsinc.length;i++){
-            cartstorage.cardsincart.push(cardsinc[i])
-        }
-        
-    }
-        for(let i=0;i<this.cardsincart.length;i++){
-            if(product.name == this.cardsincart[i].name){
-                return true
-            }
-        }
-        return false
-    },
-    save(){
-        carttext.textContent = this.cardsincart.length
-        localStorage.setItem("cardsincart", JSON.stringify(this.cardsincart))
-    },
-}
-if(cartstorage.checkincart(product)){
 
+if (product){
+    let cartstorage = {
+        cardsincart:[],
+            add(card){
+            this.cardsincart.push(product)
+            
+            
+            this.save()
+        },
+        remove(card){
+            for(let i=0;i<this.cardsincart.length;i++){
+                if(card.about == this.cardsincart[i].about && card.amount == this.cardsincart[i].amount && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
+                    this.cardsincart.splice(i, 1)
+                    this.save()
+                }
+            }
+            
+        },
+        checkincart(product){
+                if(localStorage.getItem("cardsincart") != null){
+            let cardsinc = JSON.parse(localStorage.getItem("cardsincart"))
+            carttext.textContent = cardsinc.length
+            for(let i=0;i<cardsinc.length;i++){
+                cartstorage.cardsincart.push(cardsinc[i])
+            }
+            
+        }
+            for(let i=0;i<this.cardsincart.length;i++){
+                if(product.name == this.cardsincart[i].name){
+                    return true
+                }
+            }
+            return false
+        },
+        save(){
+            carttext.textContent = this.cardsincart.length
+            localStorage.setItem("cardsincart", JSON.stringify(this.cardsincart))
+        },
+    }
+    if(cartstorage.checkincart(product)){
+
+                tocartbut.classList.add("incart")
+                tocartbut.textContent = "In cart"
+                console.log("1")
+            }
+    else{
+        console.log(product.name)
+        for(let i=0;i<cartstorage.cardsincart.length;i++)
+        {
+            console.log(cartstorage.cardsincart[i].name)
+        }
+        tocartbut.classList.add("tocart")
+        tocartbut.textContent = "Add to cart"
+        console.log("0")
+    }  
+    tocartbut.addEventListener("click", function(){
+        if(tocartbut.classList.contains("tocart")){
+            tocartbut.classList.remove("tocart")
             tocartbut.classList.add("incart")
             tocartbut.textContent = "In cart"
-            console.log("1")
+            cartstorage.add(product)
+            
         }
-else{
-    console.log(product.name)
-    for(let i=0;i<cartstorage.cardsincart.length;i++)
-    {
-        console.log(cartstorage.cardsincart[i].name)
-    }
-    tocartbut.classList.add("tocart")
-    tocartbut.textContent = "Add to cart"
-    console.log("0")
-}  
-tocartbut.addEventListener("click", function(){
-     if(tocartbut.classList.contains("tocart")){
-        tocartbut.classList.remove("tocart")
-        tocartbut.classList.add("incart")
-        tocartbut.textContent = "In cart"
-        cartstorage.add(product)
+        else{
+        tocartbut.classList.add("tocart")
+            tocartbut.classList.remove("incart")
+            tocartbut.textContent = "Add to cart"
+            cartstorage.remove(product)
+        }
         
-    }
-    else{
-    tocartbut.classList.add("tocart")
-        tocartbut.classList.remove("incart")
-        tocartbut.textContent = "Add to cart"
-        cartstorage.remove(product)
-    }
-    
-})
-    
+    })
+}
 
 
 
@@ -97,9 +99,13 @@ if (!product)
 {
     document.querySelector("#notfound").style.display = "block";
     document.querySelector("#product").style.display = "none";
+    document.querySelector("#back").style.display = "none";
+    document.querySelector(".cart").style.display = "none";
+    document.title="Not found";
 }
 else
 {
+    document.title=product.name;
     let newprice=product.price-product.discount/100*product.price;
     newprice=Number.parseFloat(newprice).toFixed(2);
     let baseprice=Number.parseFloat(product.price).toFixed(2);

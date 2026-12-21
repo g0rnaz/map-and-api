@@ -230,7 +230,7 @@ body{
 label{
     font-family: sans-serif;
 }
-#filter{
+#filter, #search{
     background-color: unset;
     border: #d3d3d3 1px solid;
     margin-top: 16px;

@@ -3,6 +3,7 @@ let template = document.querySelector("template")
 let template2 = document.querySelector("#template2")
 let carttext = document.querySelector("#carttext");
 filterselect=document.querySelector("#filter");
+searchinput=document.querySelector("#search");
 let cartstorage = {
         
             cardsincart:[],
@@ -476,7 +477,7 @@ let cartstorage = {
         })
         //фильтр
         
-        filterselect.addEventListener("input", function(e) {
+        function regenerate(){
             let cardlist=document.querySelectorAll(".card");
             for(let i =0;i<cardlist.length;i++){
                 cardlist[i].remove();
@@ -485,8 +486,21 @@ let cartstorage = {
             for(let i=0;i<info.length;i++)
             {
                 let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height)
-                if (card.category==filterselect.value||filterselect.value=="All")
-                    card.create(card.category);
+                let query=searchinput.value.toLowerCase();
+                let itemname=card.name.toLowerCase();
+                let itemabout=card.about.toLowerCase();
+                if (itemname.search(query)!=-1 || itemabout.search(query)!=-1 || query=="")
+                    if (card.category==filterselect.value||filterselect.value=="All")
+                        card.create(card.category);
+                console.log(card.name+card.name.search(searchinput.value))
             }
+        }
+
+
+        filterselect.addEventListener("input", function(e) {
+            regenerate();
+        });
+        searchinput.addEventListener("input", function(e) {
+            regenerate();
         });
 

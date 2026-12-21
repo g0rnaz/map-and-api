@@ -1,0 +1,40 @@
+header{
+    background-color: green;
+    height: 50px;
+    color: white;
+    font-family: sans-serif;
+    display:flex;
+    position: fixed;
+    width: 100%;
+    z-index: 9999;
+}
+header .headerbutton{
+    font-size: 24px;
+    padding: 10px;
+    padding-left: 20px;
+    padding-right: 30px;
+}
+.headerbutton a{
+    color: white;
+    text-decoration: none;
+}
+header #adminbutton{
+    margin-left: auto;
+}
+header #headersearch{
+    margin-left: auto;
+    background-color: white;
+    border-radius: 6px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    width: 500px;
+    padding: 5px;
+}
+header #headersearchbutton{
+    background-color: lightgray;
+    margin-bottom: 5px;
+    margin-top: 5px;
+    padding: 10px;
+    padding-top: 4px;
+    cursor: pointer;
+}

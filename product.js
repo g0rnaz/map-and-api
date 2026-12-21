@@ -2,7 +2,7 @@
 
 let tocartbut = document.querySelector("#tocart")
 
-let productname=window.location.hash.substring(1);;
+let productname=window.location.hash.substring(1);
 productname=productname.replace(/%20/g, ' ');
 let product;
 let info = JSON.parse(localStorage.getItem("cards"))

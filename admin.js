@@ -180,7 +180,7 @@
 
                 }
                 })
-                document.body.append(clone)
+                document.querySelector("#cards").append(clone)
             }
         }
   

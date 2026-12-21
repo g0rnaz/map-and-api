@@ -4,6 +4,7 @@ let template2 = document.querySelector("#template2")
 let carttext = document.querySelector("#carttext");
 filterselect=document.querySelector("#filter");
 searchinput=document.querySelector("#search");
+
 let cartstorage = {
         
             cardsincart:[],
@@ -460,6 +461,7 @@ let cartstorage = {
                     break;
             }
         }
+            regenerate();
         }
         
         
@@ -515,4 +517,6 @@ let cartstorage = {
         searchinput.addEventListener("input", function(e) {
             regenerate();
         });
-
+        
+        searchinput.value=window.location.hash.substring(1);
+        searchinput.value=searchinput.value.replace(/%20/g, ' ');

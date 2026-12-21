@@ -150,7 +150,7 @@ data.forEach(element => {
     console.log("3")
     let htmltext = `
     <p>${element.Description}</p>
-    <button id = 'but' onclick = "forbut(this)">test</button>
+    <button type = "button" id = 'but' onclick = "forbut(this)">pick</button>
     `
     switch(element.CategoryOfWarehouse){
     case "Branch":{
@@ -215,7 +215,8 @@ catch(error){
 }
 }
 function forbut(el){
-console.log(el.parentElement.firstElementChild.textContent)
+console.log()
+document.querySelector("#picked").textContent = "picked: " + el.parentElement.firstElementChild.textContent
 }
 async function searcharea(areas){
 areas.forEach(element => {

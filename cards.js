@@ -301,14 +301,7 @@ let cartstorage = {
         let popup = document.querySelector("#popup")
         let popupdiv = document.querySelector("#popupdiv")
         let close = document.querySelector("#close")
-        close.addEventListener("click", function(){
-            popup.style.display = "none"
-            let cards = document.querySelectorAll("#cartcard")
-            cards.forEach(element => {
-                element.remove()
-            });
-        })
-        cart.addEventListener("click", function(){
+        function cartt(){
             if(cartstorage.cardsincart.length>0){
 
             
@@ -383,9 +376,28 @@ let cartstorage = {
                 })
                 popupdiv.append(clone)
             }}
+        }
+        close.addEventListener("click", function(){
+            popup.style.display = "none"
+            let cards = document.querySelectorAll("#cartcard")
+            cards.forEach(element => {
+                element.remove()
+            });
         })
+        
+        cart.addEventListener("click", function(){
+            cartt()
+        })
+        
+        let ret = document.querySelector("#ret")
         let order = document.querySelector("#order")
         let orderpopup = document.querySelector("#orderpopup")
+        ret.addEventListener("click", function(){
+            popup.style.display = "flex"
+            orderpopup.style.display = "none"
+            cartt()
+
+        })
         order.addEventListener("click", function(){
             popup.style.display = "none"
             let incartamount = document.querySelectorAll("#amount")

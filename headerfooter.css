@@ -1,15 +1,17 @@
 header{
-    background-color: green;
-    height: 50px;
+    background-color: #19212B;
+    border-bottom: #020A14 1px solid;
+    height: 60px;
     color: white;
-    font-family: sans-serif;
+    font-family: 'Inter', sans-serif;
     display:flex;
+    align-items: center;
     position: fixed;
     width: 100%;
-    z-index: 9999;
+    z-index: 9000;
 }
 header .headerbutton{
-    font-size: 24px;
+    font-size: 20px;
     padding: 10px;
     padding-left: 20px;
     padding-right: 30px;
@@ -23,18 +25,22 @@ header #adminbutton{
 }
 header #headersearch{
     margin-left: auto;
-    background-color: white;
+    background-color: #F5F6F9;
     border-radius: 6px;
-    margin-top: 5px;
-    margin-bottom: 5px;
+    margin-top: 10px;
+    margin-bottom: 10px;
     width: 500px;
     padding: 5px;
+    border: none;
 }
 header #headersearchbutton{
-    background-color: lightgray;
-    margin-bottom: 5px;
-    margin-top: 5px;
-    padding: 10px;
-    padding-top: 4px;
+    background-color: #039E5B;
+    color:white;
+    border:none;
+    border-radius: 6px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 5px;
+    padding:5px;
     cursor: pointer;
 }

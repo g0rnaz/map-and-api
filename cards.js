@@ -157,13 +157,12 @@ let cartstorage = {
                 name.innerHTML = this.#name
                 let category = clone.querySelector("#category")
                 category.innerHTML = this.#category
-                let about = clone.querySelector("#about")
-                about.innerHTML = this.#about
                 let rating = clone.querySelector("#rating")
                 rating.innerHTML = ""
                 for(let i=0;i<this.#stars;i++){
                     rating.innerHTML += "★"
                 }
+                rating.innerHTML += `<span class="rating"> ${this.#stars}<span>`;
                 let price = clone.querySelector("#dprice")
                 let nodprice = clone.querySelector("#rprice")
                 let baseprice=Number.parseFloat(this.#price).toFixed(2);
@@ -220,7 +219,7 @@ let cartstorage = {
                     button.textContent = "Add to cart"
                     console.log("0")
                 }
-                document.querySelector("#main").append(clone)
+                document.querySelector("#cards").append(clone)
             }
             returnj(){
                 let ret = {name:this.#name, about:this.#about, stars:this.#stars, price:this.#price, discount:this.#discount, amount:this.#amount, image:this.#image, category:this.#category, weight:this.#weight, length:this.#length, width:this.#width, height:this.#height}
@@ -456,7 +455,19 @@ let cartstorage = {
             for (let j = 0; j<=i;j++)
             {
                 if (i==j)
+                {
                     document.querySelector("#filter").insertAdjacentHTML("beforeend", `<option value="${info[i].category}">${info[i].category}</option>`)
+                    let button=document.createElement("div");
+                    button.classList.add("filterbtn");
+                    button.innerText=`${info[i].category}`;
+                    button.addEventListener("click", ()=>{
+                        document.querySelector("#filter").value=button.innerText;
+                        regenerate();
+                        button.classList.add("chosenfilterbtn");
+                    })
+                    document.querySelector("#filterbuttons").insertAdjacentElement("beforeend", button);
+                    
+                }
                 if (info[i].category==info[j].category)
                     break;
             }
@@ -496,6 +507,11 @@ let cartstorage = {
             for(let i =0;i<cardlist.length;i++){
                 cardlist[i].remove();
             }
+            let categorylist=document.querySelectorAll(".filterbtn");
+            for(let i =0;i<categorylist.length;i++){
+                if (categorylist[i].innerText!=filterselect.value)
+                categorylist[i].classList.remove("chosenfilterbtn");
+            }
             let info = JSON.parse(localStorage.getItem("cards"))
             for(let i=0;i<info.length;i++)
             {
@@ -510,13 +526,20 @@ let cartstorage = {
             }
         }
 
-
+        
         filterselect.addEventListener("input", function(e) {
             regenerate();
         });
         searchinput.addEventListener("input", function(e) {
             regenerate();
         });
+
+        let allbtn=document.querySelector(".filterbtn");
+        allbtn.addEventListener("click", ()=>{
+            document.querySelector("#filter").value="All";
+            regenerate();
+            allbtn.classList.add("chosenfilterbtn");
+        })
         
         searchinput.value=window.location.hash.substring(1);
         searchinput.value=searchinput.value.replace(/%20/g, ' ');

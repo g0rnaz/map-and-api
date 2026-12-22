@@ -6,7 +6,7 @@ document.head.appendChild(link);
 let header=document.createElement("header");
 header.innerHTML=`
     <div class="headerbutton"><a href="/index.html">Home</a></div>
-    <input class="headerbutton" id="headersearch"></input>
+    <input class="headerbutton" id="headersearch" type="search"></input>
     <button class="headerbutton" id="headersearchbutton">Search</button>
     <div class="headerbutton" id="adminbutton"><a href="/admin.html">Admin</a></div>
 `

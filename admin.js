@@ -118,6 +118,7 @@
                 for(let i=0;i<this.#stars;i++){
                     rating.innerHTML += "★"
                 }
+                rating.innerHTML += `<span class="rating"> ${this.#stars}<span>`;
                 let price = clone.querySelector("#dprice")
                 let nodprice = clone.querySelector("#rprice")
                 let baseprice=Number.parseFloat(this.#price).toFixed(2);

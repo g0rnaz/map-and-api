@@ -1,4 +1,3 @@
-
 let template = document.querySelector("template")
 let template2 = document.querySelector("#template2")
 let carttext = document.querySelector("#carttext");
@@ -193,6 +192,8 @@ let cartstorage = {
                 let button = clone.querySelector("#cardbut")
                 
                 button.addEventListener("click", ()=>{
+                    if(JSON.parse(localStorage.getItem("logins")) != null)
+                    {
                     if(button.classList.contains("tocart")){
                         button.classList.remove("tocart")
                         button.classList.add("incart")
@@ -206,6 +207,11 @@ let cartstorage = {
                         button.textContent = "Add to cart"
                         cartstorage.remove(this)
                     }
+                    }
+                    else{
+                        window.location.href = "form.html"
+                    }
+                    
                 })
                 if(cartstorage.checkincart(this)){
                     button.classList.remove("tocart")
@@ -302,6 +308,8 @@ let cartstorage = {
         let popup = document.querySelector("#popup")
         let popupdiv = document.querySelector("#popupdiv")
         let close = document.querySelector("#close")
+        
+        
         function cartt(){
             if(cartstorage.cardsincart.length>0){
 
@@ -393,6 +401,8 @@ let cartstorage = {
         let ret = document.querySelector("#ret")
         let order = document.querySelector("#order")
         let orderpopup = document.querySelector("#orderpopup")
+        let orderform = document.querySelector("#orderform")
+        
         ret.addEventListener("click", function(){
             popup.style.display = "flex"
             orderpopup.style.display = "none"
@@ -423,9 +433,26 @@ let cartstorage = {
             
             arr.push(one)
         }*/
-        let orderform = document.querySelector("#orderform")
-        orderform.addEventListener("submit", function(){
+        let orderbut = document.querySelector("#ordersubmit")
+        orderbut.addEventListener("submit",function(){
+            if(document.querySelector("#picked") != ""){
 
+            }
+        })
+        orderform.addEventListener("submit", function(e){
+            if(document.querySelector("picked")!=""){
+                e.preventDefault()
+                popup.style.display = "none"
+                orderpopup.style.display = "none"
+                let name = document.querySelector("#name").value
+                let surname = document.querySelector("#surname").value
+                let phone = document.querySelector("#phone").value
+                let cardnumber = document.querySelector("#cardnumber").value
+                let cardexpiry = document.querySelector("#cardexpiry").value
+                let cvv = document.querySelector("#cvv").value
+                console.log("ordered to " + document.querySelector("#picked").innerHTML + "by: " + name + " " + surname + " phone: " + phone + " card information: " + cardnumber + " cvv: " + cvv + " cardexpiry: " + cardexpiry)
+
+            }
         })
         let storage = {
             cards:[],

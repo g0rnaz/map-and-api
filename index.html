@@ -6,8 +6,10 @@
     <title>Store</title>
     <link rel="stylesheet" href="card.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
 </head>
 <body>
+    
     <div class = "popup" id = "popup">
         <div class = "popupdiv" id = "popupdiv">
             <span class = "close" id = "close">x</span>
@@ -44,10 +46,11 @@
 
                     </select>
                 </div>
-                <input type = "submit">
+                <label id = "picked"></label>
+                <input id = "textpicked" required style="height: 0px; width: 0px; border-color: white; color: white;">
+                <input class = "orderbut" type = "submit" id = "ordersubmit">
             </form>
         </div>
-        <button class = "orderbut" id = "order">order</button>
     </div>
     <div class = "cart" id = "cart"><img src = "https://cdn-icons-png.flaticon.com/512/1413/1413908.png" class = "cartimg" ><div class = "carttext" id = "carttext">0</div></div>
     <div id="main">
@@ -109,10 +112,11 @@
             </div>
         </template>
     </div>
+    <script src="headerfooter.js"></script>
     <script src = "cards.js" defer ></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src = "map.js" defer ></script>
-    <script src="headerfooter.js"></script>
+    
     
 </body>
 </html>

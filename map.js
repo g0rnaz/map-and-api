@@ -6,8 +6,10 @@
     let maxwidth=0
     let maxheight=0
     let maxlength=0
-    for(let i=0;i<cartstorage.cardsincart.length;i++){
-        totalweight = cartstorage.cardsincart[i].weight*cartstorage.cardsincart[i].amount
+    let dimensions
+    function calc(){
+        for(let i=0;i<cartstorage.cardsincart.length;i++){
+        totalweight += cartstorage.cardsincart[i].weight*cartstorage.cardsincart[i].amount
         if(maxweight<cartstorage.cardsincart[i].weight)
         {
             maxweight = cartstorage.cardsincart[i].weight
@@ -27,8 +29,11 @@
         console.log(maxheight)
     }
     console.log(maxheight)
-    let dimensions = [maxheight, maxlength, maxwidth].sort((a,b)=>a-b)
+    dimensions = [maxheight, maxlength, maxwidth].sort((a,b)=>a-b)
     console.log(dimensions)
+    }
+    
+    
          const map = L.map('map', {
 	center: [46.4825, 30.7233],
 	zoom: 13,
@@ -122,6 +127,7 @@ searchcities(cities)
       let picked1 = document.querySelector("#cities")
         let response1   
 picked1.addEventListener("change", async function(){
+            calc()
             response1 = await fetch('https://api.novaposhta.ua/v2.0/json/', {
     method: 'POST',
     headers: {
@@ -150,7 +156,7 @@ data.forEach(element => {
     console.log("3")
     let htmltext = `
     <p>${element.Description}</p>
-    <button id = 'but' onclick = "forbut(this)">test</button>
+    <button type = "button" id = 'but' onclick = "forbut(this)">pick</button>
     `
     switch(element.CategoryOfWarehouse){
     case "Branch":{
@@ -215,7 +221,9 @@ catch(error){
 }
 }
 function forbut(el){
-console.log(el.parentElement.firstElementChild.textContent)
+console.log()
+document.querySelector("#textpicked").value = "picked: " + el.parentElement.firstElementChild.textContent
+document.querySelector("#picked").textContent = "picked: " + el.parentElement.firstElementChild.textContent
 }
 async function searcharea(areas){
 areas.forEach(element => {

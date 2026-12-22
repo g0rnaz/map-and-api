@@ -8,7 +8,8 @@ header.innerHTML=`
     <div class="headerbutton"><a href="/index.html">Home</a></div>
     <input class="headerbutton" id="headersearch"></input>
     <button class="headerbutton" id="headersearchbutton">Search</button>
-    <div class="headerbutton" id="adminbutton"><a href="/admin.html">Admin</a></div>
+    <div class="headerbutton" id="registerbutton">Register</div>
+    <div class="headerbutton" id="adminbutton">Admin</div>
 `
 
 document.body.insertAdjacentElement("afterbegin",header)

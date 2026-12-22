@@ -1,4 +1,3 @@
-
 let template = document.querySelector("template")
 let template2 = document.querySelector("#template2")
 let carttext = document.querySelector("#carttext");
@@ -194,6 +193,8 @@ let cartstorage = {
                 let button = clone.querySelector("#cardbut")
                 
                 button.addEventListener("click", ()=>{
+                    if(JSON.parse(localStorage.getItem("logins")) != null)
+                    {
                     if(button.classList.contains("tocart")){
                         button.classList.remove("tocart")
                         button.classList.add("incart")
@@ -207,6 +208,11 @@ let cartstorage = {
                         button.textContent = "Add to cart"
                         cartstorage.remove(this)
                     }
+                    }
+                    else{
+                        window.location.href = "form.html"
+                    }
+                    
                 })
                 if(cartstorage.checkincart(this)){
                     button.classList.remove("tocart")
@@ -303,6 +309,23 @@ let cartstorage = {
         let popup = document.querySelector("#popup")
         let popupdiv = document.querySelector("#popupdiv")
         let close = document.querySelector("#close")
+        let registerbut = document.querySelector("#registerbutton")
+        let adminbut = document.querySelector("#adminbutton")
+        registerbut.addEventListener("click", function(){
+            if(JSON.parse(localStorage.getItem("logins")) == null)
+            {
+                window.location.href = "form.html"
+            }
+        })
+        adminbut.addEventListener("click", function(){
+            if(JSON.parse(localStorage.getItem("logins")) != null)
+            {
+                let info = JSON.parse(localStorage.getItem("logins"))
+                if(info[0].email == "admin@gmail.com" && info[0].password == "Admin!1"){
+                    window.location.href = "admin.html"
+                }
+            }
+        })
         function cartt(){
             if(cartstorage.cardsincart.length>0){
 

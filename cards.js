@@ -311,6 +311,24 @@ let cartstorage = {
         let close = document.querySelector("#close")
         let registerbut = document.querySelector("#registerbutton")
         let adminbut = document.querySelector("#adminbutton")
+        if(JSON.parse(localStorage.getItem("logins")) == null)
+            {
+                registerbut.style.display = "block"
+            }
+            else{
+                let info = JSON.parse(localStorage.getItem("logins"))
+                registerbut.style.display = "none"
+                let header = document.querySelector("header")
+                header.innerHTML=`
+    <div class="headerbutton"><a href="/index.html">Home</a></div>
+    <input class="headerbutton" id="headersearch"></input>
+    <button class="headerbutton" id="headersearchbutton">Search</button>
+    <div class = "headerbutton" id="accountinfo">
+    <span>${info[0].email}</span>
+    </div>
+    <div class="headerbutton" id="adminbutton">Admin</div>
+`
+            }
         registerbut.addEventListener("click", function(){
             if(JSON.parse(localStorage.getItem("logins")) == null)
             {

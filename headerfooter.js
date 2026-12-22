@@ -22,15 +22,18 @@ if (JSON.parse(localStorage.getItem("logins")) == null) {
     let info = JSON.parse(localStorage.getItem("logins"));
     header.innerHTML = `
         <div class="headerbutton"><a href="/index.html">Home</a></div>
-        <input class="headerbutton" id="headersearch"></input>
+        <input class="headerbutton" id="headersearch">
         <button class="headerbutton" id="headersearchbutton">Search</button>
         <div class="headerbutton" id="accountinfo">
             <span>${info[0].email}</span>
+            <div class="account-popup" id="accountpopup">
+                <button id="logoutbtn">Выйти</button>
+            </div>
         </div>
         <div class="headerbutton" id="adminbutton">Admin</div>
     `;
 }
-
+let accountinfo = document.querySelector("#accountinfo");
 addevents();
 
 function addevents() {
@@ -44,6 +47,24 @@ function addevents() {
             }
         });
     }
+    if (accountinfo) {
+    let popup = document.querySelector("#accountpopup");
+    let logoutbtn = document.querySelector("#logoutbtn");
+
+    accountinfo.addEventListener("click", function (e) {
+        e.stopPropagation();
+        popup.style.display = popup.style.display === "block" ? "none" : "block";
+    });
+
+    logoutbtn.addEventListener("click", function () {
+        localStorage.removeItem("logins");
+        localStorage.removeItem("cardsincart");
+        window.location.reload();
+    });
+    document.addEventListener("click", function () {
+        popup.style.display = "none";
+    });
+}
 
     adminbut.addEventListener("click", function () {
         if (JSON.parse(localStorage.getItem("logins")) != null) {

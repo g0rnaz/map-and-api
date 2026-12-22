@@ -1,31 +1,48 @@
 * {
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
     margin: 0;
+    padding: 0;
     min-height: 100vh;
-    background-color: #f3f4f6;
+    background-color: #F5F6F8;
+    color: #111827;
 }
 
-.signup-form {
-    background: #ffffff;
-    padding: 32px;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    width: 100%;
-    max-width: 360px;
+/* Центрирование страницы регистрации, если на странице нет блока #adminmain */
+body:not(:has(#adminmain)) {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 16px 32px 16px;
+}
+
+/* =========================================
+   ФОРМА РЕГИСТРАЦИИ / ВХОДА (Sign Up)
+   ========================================= */
+.signup-form {
+    background: #ffffff;
+    padding: 36px 32px;
+    border-radius: 16px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .signup-form h2 {
-    margin: 0 0 8px 0;
+    margin: 0 0 4px 0;
     text-align: center;
     color: #111827;
-    font-size: 24px;
+    font-size: 26px;
+    font-weight: 700;
 }
 
 .field {
@@ -35,36 +52,110 @@ body {
 }
 
 label {
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
     color: #374151;
 }
 
-input:not([type="submit"]) {
-    padding: 10px 12px;
-    border: 2px solid #d1d5db;
+input:not([type="submit"]):not([type="button"]):not([type="file"]) {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #D1D5DB;
     border-radius: 8px;
-    font-size: 15px;
+    font-size: 14px;
+    background-color: #F9FAFB;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
-input:not([type="submit"]):focus {
-    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+input:not([type="submit"]):not([type="button"]):not([type="file"]):focus {
+    background-color: #ffffff;
+    border-color: #19212B;
+    box-shadow: 0 0 0 3px rgba(25, 33, 43, 0.1);
 }
 
-input:not([type="submit"]):valid {
-    border-color: #16a34a;
+input:not([type="submit"]):not([type="button"]):not([type="file"]):user-valid {
+    border-color: #039E5B;
 }
 
-input:not([type="submit"]):invalid {
-    border-color: #dc2626;
+input:not([type="submit"]):not([type="button"]):not([type="file"]):user-invalid {
+    border-color: #EF4444;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 6px;
+    font-size: 13px;
+    background-color: #F9FAFB;
+    border: 1.5px dashed #D1D5DB;
+    border-radius: 8px;
+    cursor: pointer;
 }
 
 .btn {
     margin-top: 8px;
     padding: 12px;
-    background-color: #111827;
+    background-color: #039E5B;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    background-color: #02844b;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   АДМИН-ПАНЕЛЬ (#adminmain)
+   ========================================= */
+#adminmain {
+    display: flex;
+    gap: 28px;
+    padding: 88px 3% 40px 3%;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+#form {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    position: static;
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#form br {
+    display: none;
+}
+
+#form label {
+    margin-top: 2px;
+    text-transform: capitalize;
+}
+
+#form button,
+#form input[type="submit"],
+#form input[type="button"] {
+    margin-top: 10px;
+    width: 100%;
+    padding: 11px 16px;
+    background-color: #039E5B;
     color: #ffffff;
     border: none;
     border-radius: 8px;
@@ -74,18 +165,215 @@ input:not([type="submit"]):invalid {
     transition: background-color 0.2s;
 }
 
-.btn:hover {
-    background-color: #374151;
+#form button:hover,
+#form input[type="submit"]:hover,
+#form input[type="button"]:hover {
+    background-color: #02844b;
 }
 
-#adminmain{
+/* =========================================
+   СЕТКА КАРТОЧЕК ТОВАРОВ В АДМИНКЕ
+   ========================================= */
+#adminmain > div:not(#form) {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+#cards,
+#adminmain > div:not(#form) > div:not(.card) {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+#adminmain > div:not(#form):has(> .card) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.card {
+    width: 100%;
+    background-color: #ffffff;
     display: flex;
-    padding-top: 60px;
-    padding-bottom: 20px;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-#form{
-    padding:16px;
-    position: sticky;
-    top:16vh;
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.images {
+    width: 100%;
+    height: 190px;
+    padding: 14px;
+    background-color: #ffffff;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    max-height: 170px;
+    object-fit: contain;
+}
+
+.like {
+    right: 10px;
+    top: 10px;
+    padding: 6px;
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.text {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 6px;
+}
+
+.text br {
+    display: none;
+}
+
+.category {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6B7280;
+}
+
+.font1 {
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+    color: #111827;
+}
+
+.font2 {
+    font-weight: 400;
+    font-size: 13px;
+    color: #4B5563;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.stars {
+    padding-right: 4px;
+    font-size: 16px;
+    color: #F59E0B;
+}
+
+.rating {
+    color: #6B7280;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.prices {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.font3 {
+    font-weight: 700;
+    font-size: 20px;
+    color: #00703D;
+    margin: 0;
+}
+
+.font4 {
+    font-weight: 500;
+    font-size: 14px;
+    color: #9CA3AF;
+    text-decoration: line-through;
+    margin: 0;
+}
+
+.green {
+    width: 8px;
+    height: 8px;
+    background-color: #0AB14F;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.red {
+    width: 8px;
+    height: 8px;
+    background-color: #EF4444;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.font5 {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    padding-left: 4px;
+}
+
+.card button {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-top: 6px;
+}
+
+.card button:first-of-type {
+    background-color: #19212B;
+    color: #ffffff;
+}
+
+.card button:first-of-type:hover {
+    background-color: #2D3A4B;
+}
+
+.card button:last-of-type {
+    background-color: #FEE2E2;
+    color: #DC2626;
+}
+
+.card button:last-of-type:hover {
+    background-color: #FECACA;
+}
+
+@media (max-width: 768px) {
+    #adminmain {
+        flex-direction: column;
+    }
+    #form {
+        width: 100%;
+    }
 }

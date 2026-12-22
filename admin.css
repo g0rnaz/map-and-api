@@ -1,0 +1,417 @@
+@import url('https://googleapis.com');
+
+* {
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 50%, #F5F3FF 100%);
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Живой переливающийся градиент на странице регистрации */
+body:not(:has(#adminmain)) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 16px 32px 16px;
+    background: linear-gradient(-45deg, #1E1B4B, #312E81, #4F46E5, #7C3AED);
+    background-size: 300% 300%;
+    animation: gradientFlow 12s ease infinite;
+}
+
+/* =========================================
+   ФОРМА РЕГИСТРАЦИИ / ВХОДА
+   ========================================= */
+.signup-form {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    padding: 40px 36px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 25px 50px rgba(15, 23, 42, 0.35);
+    width: 100%;
+    max-width: 410px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.signup-form h2 {
+    margin: 0 0 4px 0;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #1E1B4B 0%, #4F46E5 50%, #9333EA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #475569;
+}
+
+input:not([type="submit"]):not([type="button"]):not([type="file"]) {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #0F172A;
+    background-color: #F8FAFC;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input:not([type="submit"]):not([type="button"]):not([type="file"]):focus {
+    background-color: #ffffff;
+    border-color: #6366F1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14);
+}
+
+input:not([type="submit"]):not([type="button"]):not([type="file"]):user-valid {
+    border-color: #10B981;
+}
+
+input:not([type="submit"]):not([type="button"]):not([type="file"]):user-invalid {
+    border-color: #F43F5E;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: #475569;
+    background-color: #F8FAFC;
+    border: 1.5px dashed #CBD5E1;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+input[type="file"]:hover {
+    border-color: #6366F1;
+    background-color: #EEF2FF;
+}
+
+.btn {
+    margin-top: 8px;
+    padding: 13px;
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #EC4899 100%);
+    background-size: 200% auto;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background-position: right center;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   АДМИН-ПАНЕЛЬ
+   ========================================= */
+#adminmain {
+    display: flex;
+    gap: 28px;
+    padding: 88px 28px 48px 28px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+#adminmain > *:not(#form):not(:has(#form)):not(:has(.card)) {
+    display: none;
+}
+
+#adminmain > *:has(#form) {
+    flex-shrink: 0;
+}
+
+#adminmain > *:has(.card) {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+#form {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 18px;
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.06);
+    position: static;
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#form br {
+    display: none;
+}
+
+#form label {
+    margin-top: 4px;
+}
+
+#form button,
+#form input[type="submit"],
+#form input[type="button"] {
+    margin-top: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28);
+    transition: all 0.2s ease;
+}
+
+#form button:hover,
+#form input[type="submit"]:hover,
+#form input[type="button"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(124, 58, 237, 0.36);
+}
+
+/* =========================================
+   СЕТКА КАРТОЧЕК В АДМИНКЕ
+   ========================================= */
+#cards,
+#adminmain > *:has(.card) > div:not(.card),
+#adminmain > *:has(> .card) {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.card {
+    width: 100%;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1.5px solid rgba(226, 232, 240, 0.9);
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #818CF8;
+    box-shadow: 0 16px 30px rgba(79, 70, 229, 0.12);
+}
+
+.images {
+    width: 100%;
+    height: 195px;
+    padding: 16px;
+    background: radial-gradient(circle at center, #ffffff 40%, #F5F3FF 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    max-height: 170px;
+    object-fit: contain;
+}
+
+.like {
+    right: 12px;
+    top: 12px;
+    padding: 7px;
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #E2E8F0;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.text {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 6px;
+}
+
+.text br {
+    display: none;
+}
+
+.category {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: linear-gradient(90deg, #4F46E5, #EC4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    width: fit-content;
+}
+
+.font1 {
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+    color: #0F172A;
+}
+
+.font2 {
+    font-weight: 400;
+    font-size: 13px;
+    color: #64748B;
+    margin: 0;
+    line-height: 1.45;
+}
+
+.stars {
+    padding-right: 4px;
+    font-size: 15px;
+    color: #F59E0B;
+}
+
+.rating {
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.prices {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.font3 {
+    font-weight: 800;
+    font-size: 20px;
+    color: #4F46E5;
+    margin: 0;
+}
+
+.font4 {
+    font-weight: 500;
+    font-size: 14px;
+    color: #94A3B8;
+    text-decoration: line-through;
+    margin: 0;
+}
+
+.green {
+    width: 8px;
+    height: 8px;
+    background-color: #10B981;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.red {
+    width: 8px;
+    height: 8px;
+    background-color: #F43F5E;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.font5 {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding-left: 6px;
+}
+
+.card button {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    margin-top: 6px;
+}
+
+.card button:first-of-type {
+    background: linear-gradient(135deg, #1E1B4B, #312E81);
+    color: #ffffff;
+}
+
+.card button:first-of-type:hover {
+    filter: brightness(1.2);
+}
+
+.card button:last-of-type {
+    background-color: #FFF1F2;
+    color: #E11D48;
+    border: 1px solid #FECDD3;
+}
+
+.card button:last-of-type:hover {
+    background-color: #FFE4E6;
+}
+
+@media (max-width: 768px) {
+    #adminmain {
+        flex-direction: column;
+    }
+    #form,
+    #adminmain > *:has(#form) {
+        width: 100%;
+    }
+}

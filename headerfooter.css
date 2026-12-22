@@ -1,49 +1,88 @@
-header{
-    background-color: #19212B;
-    border-bottom: #020A14 1px solid;
-    height: 60px;
-    color: white;
-    font-family: 'Inter', sans-serif;
-    display:flex;
+header {
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.94) 0%, rgba(30, 27, 75, 0.94) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(129, 140, 248, 0.2);
+    height: 64px;
+    padding: 0 84px 0 28px;
+    color: #ffffff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
     align-items: center;
+    gap: 10px;
     position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
+    box-sizing: border-box;
     z-index: 9000;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.22);
 }
-header .headerbutton{
-    font-size: 20px;
-    padding: 10px;
-    padding-left: 20px;
-    padding-right: 30px;
+
+header .headerbutton {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
 }
-.headerbutton a{
-    color: white;
+
+header .headerbutton:hover {
+    background-color: rgba(129, 140, 248, 0.18);
+}
+
+.headerbutton a {
+    color: #F8FAFC;
     text-decoration: none;
 }
-header #adminbutton{
+
+header #adminbutton {
     margin-left: auto;
 }
-header #headersearch{
+
+header #headersearch {
     margin-left: auto;
-    background-color: #F5F6F9;
-    border-radius: 6px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    width: 500px;
-    padding: 5px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 380px;
+    padding: 9px 14px;
+    font-size: 14px;
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+header #headersearch::placeholder {
+    color: #A5B4FC;
+}
+
+header #headersearch:focus {
+    background-color: #ffffff;
+    color: #0F172A;
+    border-color: #818CF8;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.35);
+}
+
+header #headersearchbutton {
+    background: linear-gradient(135deg, #6366F1 0%, #EC4899 100%);
+    color: #ffffff;
     border: none;
-}
-header #headersearchbutton{
-    background-color: #039E5B;
-    color:white;
-    border:none;
-    border-radius: 6px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    margin-left: 5px;
-    padding:5px;
+    border-radius: 12px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    transition: all 0.2s ease;
 }
+
+header #headersearchbutton:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
 #accountinfo {
     position: relative;
     cursor: pointer;
@@ -52,24 +91,31 @@ header #headersearchbutton{
 .account-popup {
     display: none;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 10px);
     right: 0;
-    background-color: white;
-    color: black;
-    padding: 12px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    min-width: 150px;
+    background-color: #ffffff;
+    color: #0F172A;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.2);
+    min-width: 180px;
     z-index: 10000;
 }
 
 .account-popup button {
     width: 100%;
-    padding: 8px;
+    padding: 9px 12px;
     cursor: pointer;
     border: none;
-    background-color: #dc2626;
-    color: white;
-    border-radius: 6px;
-    font-size: 16px;
+    background: linear-gradient(135deg, #F43F5E, #E11D48);
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: filter 0.2s;
+}
+
+.account-popup button:hover {
+    filter: brightness(1.08);
 }

@@ -30,30 +30,31 @@ if (product){
             this.save()
         },
         remove(card){
-            for(let i=0;i<this.cardsincart.length;i++){
-                if(card.about == this.cardsincart[i].about && card.amount == this.cardsincart[i].amount && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
-                    this.cardsincart.splice(i, 1)
-                    this.save()
-                }
-            }
-            
-        },
-        checkincart(product){
-                if(localStorage.getItem("cardsincart") != null){
-            let cardsinc = JSON.parse(localStorage.getItem("cardsincart"))
-            carttext.textContent = cardsinc.length
-            for(let i=0;i<cardsinc.length;i++){
-                cartstorage.cardsincart.push(cardsinc[i])
-            }
-            
+            for (let i = 0; i < this.cardsincart.length; i++) {
+        if (card.name == this.cardsincart[i].name) {
+            this.cardsincart.splice(i, 1);
+            this.save();
+            break;
         }
-            for(let i=0;i<this.cardsincart.length;i++){
-                if(product.name == this.cardsincart[i].name){
-                    return true
-                }
-            }
-            return false
+    }
+            
         },
+        checkincart(product) {
+    this.cardsincart = [];
+    if (localStorage.getItem("cardsincart") != null) {
+        let cardsinc = JSON.parse(localStorage.getItem("cardsincart"));
+        carttext.textContent = cardsinc.length;
+        for (let i = 0; i < cardsinc.length; i++) {
+            this.cardsincart.push(cardsinc[i]);
+        }
+    }
+    for (let i = 0; i < this.cardsincart.length; i++) {
+        if (product.name == this.cardsincart[i].name) {
+            return true;
+        }
+    }
+    return false;
+},
         save(){
             carttext.textContent = this.cardsincart.length
             localStorage.setItem("cardsincart", JSON.stringify(this.cardsincart))

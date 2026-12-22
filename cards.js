@@ -13,15 +13,15 @@ let cartstorage = {
                 this.cardsincart[this.cardsincart.length-1].amount =1
                 this.save()
             },
-            remove(card){
-                for(let i=0;i<this.cardsincart.length;i++){
-                    if(card.about == this.cardsincart[i].about && card.category == this.cardsincart[i].category && card.discount == this.cardsincart[i].discount && card.height == this.cardsincart[i].height && card.image == this.cardsincart[i].image && card.length == this.cardsincart[i].length && card.name == this.cardsincart[i].name && card.price == this.cardsincart[i].price && card.stars == this.cardsincart[i].stars && card.weight == this.cardsincart[i].weight && card.width == this.cardsincart[i].width){
-                        this.cardsincart.splice(i, 1)
-                        this.save()
-                    }
-                }
-                
-            },
+            remove(card) {
+    for (let i = 0; i < this.cardsincart.length; i++) {
+        if (card.name == this.cardsincart[i].name) {
+            this.cardsincart.splice(i, 1);
+            this.save();
+            break;
+        }
+    }
+},
             removebyindex(index){
                        this.cardsincart.splice(index, 1)
                         this.save()
@@ -433,14 +433,7 @@ let cartstorage = {
             
             arr.push(one)
         }*/
-        let orderbut = document.querySelector("#ordersubmit")
-        orderbut.addEventListener("submit",function(){
-            if(document.querySelector("#picked") != ""){
-
-            }
-        })
         orderform.addEventListener("submit", function(e){
-            if(document.querySelector("picked")!=""){
                 e.preventDefault()
                 popup.style.display = "none"
                 orderpopup.style.display = "none"
@@ -452,8 +445,7 @@ let cartstorage = {
                 let cvv = document.querySelector("#cvv").value
                 console.log("ordered to " + document.querySelector("#picked").innerHTML + "by: " + name + " " + surname + " phone: " + phone + " card information: " + cardnumber + " cvv: " + cvv + " cardexpiry: " + cardexpiry)
 
-            }
-        })
+            })
         let storage = {
             cards:[],
             add(card){
@@ -570,3 +562,31 @@ let cartstorage = {
         
         searchinput.value=window.location.hash.substring(1);
         searchinput.value=searchinput.value.replace(/%20/g, ' ');
+        window.addEventListener("pageshow", function () {
+    let saved = JSON.parse(localStorage.getItem("cardsincart")) || [];
+    cartstorage.cardsincart = saved;
+    carttext.textContent = saved.length;
+    let allCards = document.querySelectorAll(".card");
+    for (let i = 0; i < allCards.length; i++) {
+        let name = allCards[i].querySelector("#name").textContent;
+        let btn = allCards[i].querySelector("#cardbut");
+        
+        let inCart = false;
+        for (let j = 0; j < saved.length; j++) {
+            if (saved[j].name === name) {
+                inCart = true;
+                break;
+            }
+        }
+
+        if (inCart) {
+            btn.classList.remove("tocart");
+            btn.classList.add("incart");
+            btn.textContent = "In cart";
+        } else {
+            btn.classList.remove("incart");
+            btn.classList.add("tocart");
+            btn.textContent = "Add to cart";
+        }
+    }
+});

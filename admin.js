@@ -313,3 +313,5 @@ form.imagef.addEventListener("change", (e)=>{
     }
 })
        
+if (JSON.parse(localStorage.getItem("logins")) == null)
+    window.location.href="/index.html";

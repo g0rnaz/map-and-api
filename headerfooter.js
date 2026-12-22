@@ -5,7 +5,7 @@ document.head.appendChild(link);
 
 let header = document.createElement("header");
 header.innerHTML = `
-    <div class="headerbutton"><a href="/index.html">Home</a></div>
+    <div class="headerbutton" id="homebutton"><a href="/index.html">Home</a></div>
     <input class="headerbutton" id="headersearch" type="search"></input>
     <button class="headerbutton" id="headersearchbutton">Search</button>
     <div class="headerbutton" id="registerbutton">Register</div>
@@ -18,10 +18,11 @@ let adminbut = document.querySelector("#adminbutton");
 
 if (JSON.parse(localStorage.getItem("logins")) == null) {
     registerbut.style.display = "block";
+    adminbut.style.display = "none";
 } else {
     let info = JSON.parse(localStorage.getItem("logins"));
     header.innerHTML = `
-        <div class="headerbutton"><a href="/index.html">Home</a></div>
+        <div class="headerbutton" id="homebutton"><a href="/index.html">Home</a></div>
         <input class="headerbutton" id="headersearch">
         <button class="headerbutton" id="headersearchbutton">Search</button>
         <div class="headerbutton" id="accountinfo">
@@ -101,4 +102,9 @@ document.addEventListener("keydown", function (e) {
     if (e.code == "Enter" && document.activeElement === headersearch) {
         searchheader();
     }
+});
+
+let homebut = document.querySelector("#homebutton");
+homebut.addEventListener("click", function () {
+    window.location.href = "/index.html";
 });

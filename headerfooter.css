@@ -25,6 +25,7 @@ header .headerbutton {
     padding: 8px 14px;
     border-radius: 10px;
     transition: all 0.2s ease;
+    cursor: pointer;
 }
 
 header .headerbutton:hover {
@@ -37,6 +38,9 @@ header .headerbutton:hover {
 }
 
 header #adminbutton {
+    margin-left: auto;
+}
+header #registerbutton{
     margin-left: auto;
 }
 

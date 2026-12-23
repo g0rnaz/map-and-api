@@ -363,89 +363,117 @@ let cartstorage = {
         let close = document.querySelector("#close")
         
         
-        function cartt(){
-            if(cartstorage.cardsincart.length>0){
-            
-            let totalprice=0;
-            
-            popup.style.display = "flex"
-            for(let i =0;i<cartstorage.cardsincart.length;i++){
-                let saver = cartstorage.cardsincart[i]
-                let clone = template2.content.cloneNode(true)
-                let div = clone.querySelector("div")
-                let increase = clone.querySelector("#increase")
-                let decrease = clone.querySelector("#decrease")
-                let amount1 = clone.querySelector("#amount")
-                amount1.value = saver.amount
-                let img = clone.querySelector("img")
-                let instorage
-                for(let j =0; j<storage.cards.length;j++){
-                    if(storage.cards[j].name == saver.name){
-                        instorage = storage.cards[j]
-                    }
-                }
-                
-                amount1.addEventListener("change", ()=>{
-                    if(amount1.value > instorage.amount)
-                    {
-                        amount1.value = instorage.amount
-                    }
-                    else if(amount1.value <=0){
-                        amount1.value = 1
-                    }
-                   saver.amount = Number(amount1.value)
-                    cartstorage.save()
-                })
-                increase.addEventListener("click", ()=>{
-                    amount1.value++
-                    if(amount1.value > instorage.amount)
-                    {
-                        amount1.value = instorage.amount
-                    }
-                    saver.amount = Number(amount1.value)
-                    cartstorage.save()
-                })
-                decrease.addEventListener("click", ()=>{
-                    amount1.value--
-                    if(amount1.value <=0){
-                        amount1.value = 1
-                    }
-                    saver.amount = Number(amount1.value)
-                    cartstorage.save()
-                })
-                img.src = saver.image
-                let text = clone.querySelector("#name")
-                text.textContent = saver.name
-                
-                let itemprice = clone.querySelector(".cartitemprice")
-                let newprice=saver.price-saver.discount/100*saver.price;
-                itemprice.textContent = newprice+"$";
-                totalprice+=newprice;
+        function cartt() {
+  if (cartstorage.cardsincart.length > 0) {
+    popup.style.display = "flex";
 
-                let trash = clone.querySelector("#trash")
-                trash.addEventListener("click", ()=>{
-                    
-                    div.remove()
-                    cartstorage.remove(saver)
-                    let cards = document.querySelectorAll("#card")
-               for(let i=0;i<cards.length;i++){
-                cards[i].remove()
-               }
-               if(localStorage.getItem("cards") != null)
-        {
-        let info = JSON.parse(localStorage.getItem("cards"))
+    function updateTotal() {
+      let totalprice = 0;
+      for (let k = 0; k < cartstorage.cardsincart.length; k++) {
+        let item = cartstorage.cardsincart[k];
+        let itemPrice = item.price - (item.discount / 100) * item.price;
+        totalprice += itemPrice * item.amount; 
+      }
+      document.querySelector("#totalamount").textContent = totalprice + "$";
+    }
 
-        for(let i=0;i<info.length;i++)
-        {
-            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height, )
-            card.create()
+    for (let i = 0; i < cartstorage.cardsincart.length; i++) {
+      let saver = cartstorage.cardsincart[i];
+      let clone = template2.content.cloneNode(true);
+      let div = clone.querySelector("div");
+      let increase = clone.querySelector("#increase");
+      let decrease = clone.querySelector("#decrease");
+      let amount1 = clone.querySelector("#amount");
+      amount1.value = saver.amount;
+      let img = clone.querySelector("img");
+
+      let instorage;
+      for (let j = 0; j < storage.cards.length; j++) {
+        if (storage.cards[j].name == saver.name) {
+          instorage = storage.cards[j];
         }
+      }
+
+      let newprice = saver.price - (saver.discount / 100) * saver.price;
+
+      amount1.addEventListener("change", () => {
+        if (amount1.value > instorage.amount) {
+          amount1.value = instorage.amount;
+        } else if (amount1.value <= 0) {
+          amount1.value = 1;
         }
-                })
-                popupdiv.append(clone)
-                document.querySelector("#totalamount").textContent=totalprice+"$"
-            }}
+        saver.amount = Number(amount1.value);
+        cartstorage.save();
+        itemprice.textContent = newprice*saver.amount + "$";
+        updateTotal();
+      });
+
+      increase.addEventListener("click", () => {
+        amount1.value++;
+        if (amount1.value > instorage.amount) {
+          amount1.value = instorage.amount;
         }
+        saver.amount = Number(amount1.value);
+        cartstorage.save();
+        itemprice.textContent = newprice*saver.amount + "$";
+        updateTotal(); 
+      });
+
+      decrease.addEventListener("click", () => {
+        amount1.value--;
+        if (amount1.value <= 0) {
+          amount1.value = 1;
+        }
+        saver.amount = Number(amount1.value);
+        cartstorage.save();
+        itemprice.textContent = newprice*saver.amount + "$";
+        updateTotal(); 
+      });
+
+      img.src = saver.image;
+      let text = clone.querySelector("#name");
+      text.textContent = saver.name;
+      let itemprice = clone.querySelector(".cartitemprice");
+      itemprice.textContent = newprice*saver.amount + "$";
+
+      let trash = clone.querySelector("#trash");
+      trash.addEventListener("click", () => {
+        div.remove();
+        cartstorage.remove(saver);
+        updateTotal();
+
+        let cards = document.querySelectorAll("#card");
+        for (let i = 0; i < cards.length; i++) {
+          cards[i].remove();
+        }
+        if (localStorage.getItem("cards") != null) {
+          let info = JSON.parse(localStorage.getItem("cards"));
+          for (let i = 0; i < info.length; i++) {
+            let card = new Card(
+              info[i].name,
+              info[i].about,
+              info[i].stars,
+              info[i].price,
+              info[i].discount,
+              info[i].amount,
+              info[i].image,
+              info[i].category,
+              info[i].weight,
+              info[i].length,
+              info[i].width,
+              info[i].height
+            );
+            card.create();
+          }
+        }
+      });
+
+      popupdiv.append(clone);
+    }
+
+    updateTotal();
+  }
+}
         
         close.addEventListener("click", function(){
             popup.style.display = "none"

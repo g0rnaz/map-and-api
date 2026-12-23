@@ -492,7 +492,7 @@ body.dark-theme .like {
 }
 
 /* Переключатель темы */
-body.dark-theme .theme-toggle {
+body.dark-theme {
     background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(168, 85, 247, 0.35));
     border-color: rgba(255, 255, 255, 0.2);
 }

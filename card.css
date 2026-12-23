@@ -666,7 +666,7 @@ body {
 }
 
 /* Theme button */
-.theme-toggle {
+ .theme-toggle {
     top: 13px;
     right: 80px;
     z-index: 9001;
@@ -680,6 +680,7 @@ body {
     align-items: center;
     justify-content: center;
 }
+
 
 /* Dark theme */
 body.dark-theme {
@@ -767,10 +768,6 @@ body.dark-theme .ret {
     color: #a1a1aa;
 }
 
-body.dark-theme .theme-toggle {
-    background: #252a36;
-    border-color: #383e4d;
-}
 
 @media (max-width: 768px) {
     #main {

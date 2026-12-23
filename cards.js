@@ -189,9 +189,10 @@ let cartstorage = {
                 category.innerHTML = this.#category
                 let rating = clone.querySelector("#rating")
                 rating.innerHTML = ""
-                for(let i=0;i<this.#stars;i++){
+                for(let i=0;i<Math.round(this.#stars);i++){
                     rating.innerHTML += "★"
                 }
+                if (rating.innerHTML=="") rating.innerHTML="★";
                 rating.innerHTML += `<span class="rating"> ${this.#stars}<span>`;
                 let price = clone.querySelector("#dprice")
                 let nodprice = clone.querySelector("#rprice")

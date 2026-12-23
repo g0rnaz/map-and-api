@@ -369,6 +369,138 @@ input[type="file"] {
     background-color: #FECACA;
 }
 
+.theme-toggle {
+    top: 13px;
+    right: 80px;
+    z-index: 9001;
+    position: fixed;
+    cursor: pointer;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.25));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   DARK THEME
+   ========================================= */
+
+body.dark-theme {
+    background-color: #0F172A;
+    color: #F1F5F9;
+}
+
+/* Форма регистрации и входа */
+body.dark-theme .signup-form,
+body.dark-theme #form {
+    background: #1E293B;
+    border-color: #334155;
+    color: #F1F5F9;
+}
+
+body.dark-theme .signup-form h2 {
+    color: #F1F5F9;
+}
+
+/* Подписи */
+body.dark-theme label {
+    color: #CBD5E1;
+}
+
+/* Поля ввода */
+body.dark-theme input:not([type="submit"]):not([type="button"]):not([type="file"]) {
+    background: #0F172A;
+    color: #F1F5F9;
+    border-color: #475569;
+}
+
+body.dark-theme input:not([type="submit"]):not([type="button"]):not([type="file"]):focus {
+    background: #172033;
+    border-color: #818CF8;
+}
+
+body.dark-theme input[type="file"] {
+    background: #0F172A;
+    color: #CBD5E1;
+    border-color: #475569;
+}
+
+/* Карточки */
+body.dark-theme .card {
+    background: #1E293B;
+    border-color: #334155;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-theme .card:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Изображения */
+body.dark-theme .images {
+    background: #1E293B;
+    border-bottom-color: #334155;
+}
+
+/* Текст карточек */
+body.dark-theme .font1 {
+    color: #F1F5F9;
+}
+
+body.dark-theme .font2,
+body.dark-theme .rating {
+    color: #94A3B8;
+}
+
+body.dark-theme .font5 {
+    color: #CBD5E1;
+}
+
+body.dark-theme .font3 {
+    color: #34D399;
+}
+
+body.dark-theme .category {
+    color: #A5B4FC;
+}
+
+/* Кнопки */
+body.dark-theme .card button:first-of-type {
+    background: #334155;
+    color: #F1F5F9;
+}
+
+body.dark-theme .card button:first-of-type:hover {
+    background: #475569;
+}
+
+body.dark-theme .card button:last-of-type {
+    background: #3F1D2A;
+    color: #FDA4AF;
+}
+
+body.dark-theme .card button:last-of-type:hover {
+    background: #581C2C;
+}
+
+/* Лайки */
+body.dark-theme .like {
+    background: #334155;
+}
+
+/* Переключатель темы */
+body.dark-theme .theme-toggle {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(168, 85, 247, 0.35));
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.dark-theme:not(:has(#adminmain)) {
+    background: linear-gradient(135deg, #0F172A, #1E1B4B, #312E81);
+}
+
 @media (max-width: 768px) {
     #adminmain {
         flex-direction: column;

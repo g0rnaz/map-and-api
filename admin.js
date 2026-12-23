@@ -312,6 +312,31 @@ form.imagef.addEventListener("change", (e)=>{
       reader.readAsDataURL(file)
     }
 })
-       
+       let themeToggle = document.querySelector("#themeToggle");
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-theme");
+    themeToggle.textContent = "☀️";
+}
+
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-theme");
+
+    let dark = document.body.classList.contains("dark-theme");
+
+    themeToggle.textContent = dark ? "☀️" : "🌙";
+
+    localStorage.setItem("theme", dark ? "dark" : "light");
+});
+window.addEventListener("pageshow", function () {
+              let savedTheme = localStorage.getItem("theme");
+    let themeToggle = document.querySelector(".theme-toggle");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-theme");
+        themeToggle.textContent = "☀️";
+    } else {
+        document.body.classList.remove("dark-theme");
+        themeToggle.textContent = "🌙";
+    }})
 if (JSON.parse(localStorage.getItem("logins")) == null)
     window.location.href="/index.html";

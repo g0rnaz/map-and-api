@@ -4,7 +4,7 @@ header {
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(129, 140, 248, 0.2);
     height: 64px;
-    padding: 0 84px 0 28px;
+    padding: 0 120px 0 28px;
     color: #ffffff;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     display: flex;

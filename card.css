@@ -665,6 +665,93 @@ body {
     border: 1.5px solid #E2E8F0;
 }
 
+/* Theme button */
+.theme-toggle {
+    top: 13px;
+    right: 80px;
+    z-index: 9001;
+    position: fixed;
+    cursor: pointer;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.25));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Dark theme */
+body.dark-theme {
+    background: #0b0d12;
+    color: #e5e7eb;
+}
+
+body.dark-theme #filters,
+body.dark-theme .card,
+body.dark-theme .popupdiv {
+    background: #151821;
+    border-color: #292e3b;
+    color: #e5e7eb;
+}
+
+body.dark-theme .images,
+body.dark-theme #cartcard {
+    background: #1c202b;
+    border-color: #303546;
+}
+
+body.dark-theme .font1 {
+    color: #f1f5f9;
+}
+
+body.dark-theme .font4,
+body.dark-theme .font5,
+body.dark-theme .filters label {
+    color: #a1a1aa;
+}
+
+body.dark-theme #search,
+body.dark-theme .orderform input:not([type="submit"]),
+body.dark-theme .orderform select,
+body.dark-theme .button1 input {
+    background: #0d1017;
+    color: white;
+    border-color: #303546;
+}
+
+body.dark-theme .filterbtn {
+    color: #a1a1aa;
+}
+
+body.dark-theme .filterbtn:hover {
+    background: #252a36;
+}
+
+body.dark-theme .button1 button {
+    background: #252a36;
+    color: white;
+    border-color: #383e4d;
+}
+
+body.dark-theme .popupimg {
+    background: #252a36;
+}
+
+body.dark-theme .orderform label {
+    color: #a1a1aa;
+}
+
+body.dark-theme .close,
+body.dark-theme .ret {
+    color: #a1a1aa;
+}
+
+body.dark-theme .theme-toggle {
+    background: #252a36;
+    border-color: #383e4d;
+}
+
 @media (max-width: 768px) {
     #main {
         flex-direction: column;

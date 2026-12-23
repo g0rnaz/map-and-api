@@ -4,6 +4,38 @@ let carttext = document.querySelector("#carttext");
 filterselect=document.querySelector("#filter");
 searchinput=document.querySelector("#search");
 
+let favorites = {
+    favlist:[],
+    save(){
+        localStorage.setItem("favorites", JSON.stringify(this.favlist));
+    },
+    load(){
+        if (JSON.parse(localStorage.getItem("favorites"))!=null)
+        this.favlist = JSON.parse(localStorage.getItem("favorites"));
+    },
+    addname(name){
+        this.favlist.push(name);
+    },
+    delname(name){
+        for (let i=0;i<this.favlist.length;i++)
+        {
+            if (this.favlist[i]==name)
+                this.favlist.splice(i,1);
+        }
+    },
+    checkname(name){
+        for (let i=0;i<this.favlist.length;i++)
+        {
+            if (this.favlist[i]==name)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+favorites.load();
+
 let cartstorage = {
         
             cardsincart:[],
@@ -78,7 +110,6 @@ let cartstorage = {
                 this.#length = length
                 this.#width = width
                 this.#height = height
-
             }
             get name(){
                 return this.#name
@@ -225,6 +256,27 @@ let cartstorage = {
                     button.textContent = "Add to cart"
                     console.log("0")
                 }
+                
+                let favbutton = clone.querySelector(".like");
+                favbutton.addEventListener("click", ()=>{
+                    if (favorites.checkname(this.#name))
+                    {
+                        favorites.delname(this.#name);
+                        favbutton.classList.remove("liked");
+                    }
+                    else{
+                        favorites.addname(this.#name);
+                        favbutton.classList.add("liked");
+                    }
+                    favorites.save();
+                })
+                if (favorites.checkname(this.#name))
+                {
+                    favbutton.classList.add("liked");
+                    console.log("yeah added")
+                } else console.log("NOT added!!!!!!!!!!!!");
+                
+                
                 document.querySelector("#cards").append(clone)
             }
             returnj(){
@@ -312,7 +364,8 @@ let cartstorage = {
         
         function cartt(){
             if(cartstorage.cardsincart.length>0){
-
+            
+            let totalprice=0;
             
             popup.style.display = "flex"
             for(let i =0;i<cartstorage.cardsincart.length;i++){
@@ -363,6 +416,11 @@ let cartstorage = {
                 let text = clone.querySelector("#name")
                 text.textContent = saver.name
                 
+                let itemprice = clone.querySelector(".cartitemprice")
+                let newprice=saver.price-saver.discount/100*saver.price;
+                itemprice.textContent = newprice+"$";
+                totalprice+=newprice;
+
                 let trash = clone.querySelector("#trash")
                 trash.addEventListener("click", ()=>{
                     
@@ -378,14 +436,16 @@ let cartstorage = {
 
         for(let i=0;i<info.length;i++)
         {
-            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height)
+            let card = new Card(info[i].name, info[i].about, info[i].stars, info[i].price, info[i].discount, info[i].amount, info[i].image, info[i].category, info[i].weight, info[i].length, info[i].width, info[i].height, )
             card.create()
         }
         }
                 })
                 popupdiv.append(clone)
+                document.querySelector("#totalamount").textContent=totalprice+"$"
             }}
         }
+        
         close.addEventListener("click", function(){
             popup.style.display = "none"
             let cards = document.querySelectorAll("#cartcard")
@@ -520,6 +580,7 @@ let cartstorage = {
             
         })
         //фильтр
+        let favfilter=false;
         
         function regenerate(){
             let cardlist=document.querySelectorAll(".card");
@@ -540,7 +601,8 @@ let cartstorage = {
                 let itemabout=card.about.toLowerCase();
                 if (itemname.search(query)!=-1 || itemabout.search(query)!=-1 || query=="")
                     if (card.category==filterselect.value||filterselect.value=="All")
-                        card.create(card.category);
+                        if (favorites.checkname(card.name) || favfilter==false)
+                            card.create(card.category);
                 console.log(card.name+card.name.search(searchinput.value))
             }
         }
@@ -558,6 +620,20 @@ let cartstorage = {
             document.querySelector("#filter").value="All";
             regenerate();
             allbtn.classList.add("chosenfilterbtn");
+        })
+
+        
+        let favfilterbtn=document.querySelector("#favfilter");
+        favfilterbtn.addEventListener("click", ()=>{
+            if (favfilter==true){
+                favfilter=false;
+                favfilterbtn.classList.remove("chosenfavfilter");
+            }
+            else{
+                favfilter=true;
+                favfilterbtn.classList.add("chosenfavfilter");
+            }
+            regenerate();
         })
         
         searchinput.value=window.location.hash.substring(1);

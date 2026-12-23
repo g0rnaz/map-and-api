@@ -29,7 +29,6 @@
                 this.#length = length
                 this.#width = width
                 this.#height = height
-
             }
             get name(){
                 return this.#name
@@ -140,7 +139,7 @@
                 
                 let change = clone.querySelector("#change")
                 change.addEventListener("click", event=>{
-                    let ask = prompt("are you sure?")
+                    let ask = prompt("are you sure? (y)")
                     if(ask == "y")
                 {
                     

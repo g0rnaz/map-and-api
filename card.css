@@ -95,7 +95,7 @@ body {
     display: none;
 }
 
-.filterbtn {
+.filterbtn, #favfilter {
     background-color: transparent;
     color: #475569;
     border: 1px solid transparent;
@@ -114,13 +114,13 @@ body {
     transform: translateX(4px);
 }
 
-.chosenfilterbtn {
+.chosenfilterbtn, .chosenfavfilter {
     background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
     color: #ffffff;
     box-shadow: 0 6px 16px rgba(99, 102, 241, 0.3);
 }
 
-.chosenfilterbtn:hover {
+.chosenfilterbtn:hover, .chosenfavfilter:hover {
     background: linear-gradient(135deg, #4338CA 0%, #6D28D9 100%);
     color: #ffffff;
     transform: translateX(0);
@@ -216,6 +216,16 @@ body {
     transform: scale(1.15);
     background-color: #FFF1F2;
     border-color: #FDA4AF;
+}
+
+.liked {
+    background-color: #f09da3;
+    border-color: #d4707b;
+}
+.liked:hover {
+    transform: scale(1.15);
+    background-color: #e47b82;
+    border-color: #c05662;
 }
 
 .text {
@@ -506,6 +516,56 @@ body {
     flex-shrink: 0;
 }
 
+/* Individual cart item price */
+.cartitemprice {
+    margin-right: 8%;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #4F46E5;
+}
+
+/* Total price section */
+#totalprice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding: 20px 16px;
+    border-top: 1px solid #E2E8F0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #F8FAFC, #EEF2FF);
+    color: #475569;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Dark theme */
+body.dark-theme .cartitemprice {
+    color: #A5B4FC;
+}
+
+body.dark-theme #totalprice {
+    background: linear-gradient(135deg, #1C202B, #25233F);
+    border-color: #303546;
+    color: #CBD5E1;
+}
+
+#totalprice strong {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    background: linear-gradient(135deg, #4F46E5, #9333EA);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body.dark-theme #totalprice strong {
+    background: linear-gradient(135deg, #A5B4FC, #C084FC);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
 .trash {
     position: absolute;
     right: 14px;
@@ -732,11 +792,11 @@ body.dark-theme .category {
     width: fit-content;
 }
 
-body.dark-theme .filterbtn {
+body.dark-theme .filterbtn, body.dark-theme #favfilter {
     color: #a1a1aa;
 }
 
-body.dark-theme .filterbtn:hover {
+body.dark-theme .filterbtn:hover, body.dark-theme #favfilter:hover {
     background: #252a36;
 }
 

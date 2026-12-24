@@ -374,6 +374,7 @@ let cartstorage = {
         let itemPrice = item.price - (item.discount / 100) * item.price;
         totalprice += itemPrice * item.amount; 
       }
+      totalprice=Number.parseFloat(totalprice).toFixed(2);
       document.querySelector("#totalamount").textContent = totalprice + "$";
     }
 
@@ -404,7 +405,7 @@ let cartstorage = {
         }
         saver.amount = Number(amount1.value);
         cartstorage.save();
-        itemprice.textContent = newprice*saver.amount + "$";
+        itemprice.textContent = Number.parseFloat(newprice*saver.amount).toFixed(2) + "$";
         updateTotal();
       });
 
@@ -415,7 +416,7 @@ let cartstorage = {
         }
         saver.amount = Number(amount1.value);
         cartstorage.save();
-        itemprice.textContent = newprice*saver.amount + "$";
+        itemprice.textContent = Number.parseFloat(newprice*saver.amount).toFixed(2) + "$";
         updateTotal(); 
       });
 
@@ -426,7 +427,7 @@ let cartstorage = {
         }
         saver.amount = Number(amount1.value);
         cartstorage.save();
-        itemprice.textContent = newprice*saver.amount + "$";
+        itemprice.textContent = Number.parseFloat(newprice*saver.amount).toFixed(2) + "$";
         updateTotal(); 
       });
 
@@ -434,7 +435,7 @@ let cartstorage = {
       let text = clone.querySelector("#name");
       text.textContent = saver.name;
       let itemprice = clone.querySelector(".cartitemprice");
-      itemprice.textContent = newprice*saver.amount + "$";
+      itemprice.textContent = itemprice.textContent = Number.parseFloat(newprice*saver.amount).toFixed(2) + "$"; + "$";
 
       let trash = clone.querySelector("#trash");
       trash.addEventListener("click", () => {
